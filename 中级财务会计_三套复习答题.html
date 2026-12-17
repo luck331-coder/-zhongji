@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="中财复习答题">
+<meta name="theme-color" content="#2563eb">
+<meta name="format-detection" content="telephone=no">
+<title>中级财务会计 · 三套复习答题</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:#eef2f7;color:#1f2937;min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+}
+button{font-family:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation;}
+
+/* ===== 每套一个主题色：第一套蓝 / 第二套紫 / 第三套青绿 ===== */
+body[data-set="s1"]{
+  --accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#eef4ff;--accent-soft2:#f2f7ff;
+  --accent-border:#93b4f7;--accent-grad:linear-gradient(90deg,#3b82f6,#60a5fa);
+  --accent-shadow:rgba(37,99,235,.28);
+}
+body[data-set="s2"]{
+  --accent:#7c3aed;--accent-dark:#6d28d9;--accent-soft:#f5f0ff;--accent-soft2:#faf7ff;
+  --accent-border:#c4b5fd;--accent-grad:linear-gradient(90deg,#8b5cf6,#a78bfa);
+  --accent-shadow:rgba(124,58,237,.28);
+}
+body[data-set="s3"]{
+  --accent:#0d9488;--accent-dark:#0f766e;--accent-soft:#e9faf6;--accent-soft2:#f2fcfa;
+  --accent-border:#7fd1c5;--accent-grad:linear-gradient(90deg,#14b8a6,#2dd4bf);
+  --accent-shadow:rgba(13,148,136,.26);
+}
+
+/* ===== 顶部固定栏 ===== */
+.topbar{
+  position:-webkit-sticky;position:sticky;top:0;z-index:100;
+  background:#ffffff;
+  border-bottom:1px solid #e5e9f2;box-shadow:0 2px 12px rgba(15,23,42,.05);
+}
+.topbar-inner{
+  max-width:920px;margin:0 auto;padding:10px 18px 4px;padding-top:calc(10px + env(safe-area-inset-top));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{font-size:17px;font-weight:700;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px;}
+
+/* 套卷切换（三个套卷各自一色） */
+.set-tabs{
+  max-width:920px;margin:0 auto;padding:6px 18px 9px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.set-tabs.single{grid-template-columns:1fr;}
+.set-tab{
+  border:1px solid #e5e9f2;background:#f8fafc;color:#475569;
+  min-height:46px;padding:5px 8px;border-radius:12px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;
+  transition:background .18s,border-color .18s,box-shadow .18s,color .18s,transform .12s;
+}
+.set-tab .set-name{font-size:14.5px;font-weight:700;letter-spacing:.3px;color:var(--c);}
+.set-tab .set-meta{font-size:10.5px;font-weight:600;color:#94a3b8;margin-top:2px;}
+.set-tab[data-set="s1"]{--c:#2563eb;--cg:linear-gradient(135deg,#3b82f6,#2563eb);--cs:rgba(37,99,235,.28);}
+.set-tab[data-set="s2"]{--c:#7c3aed;--cg:linear-gradient(135deg,#8b5cf6,#7c3aed);--cs:rgba(124,58,237,.28);}
+.set-tab[data-set="s3"]{--c:#0d9488;--cg:linear-gradient(135deg,#14b8a6,#0d9488);--cs:rgba(13,148,136,.28);}
+.set-tab:active{transform:scale(.985);}
+.set-tab.active{background:var(--cg);border-color:transparent;color:#fff;box-shadow:0 4px 12px var(--cs);}
+.set-tab.active .set-name{color:#fff;}
+.set-tab.active .set-meta{color:rgba(255,255,255,.9);}
+
+/* 题型切换 */
+.tabs{
+  max-width:920px;margin:0 auto;padding:0 18px 10px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:5px;
+}
+.tab{
+  border:1px solid transparent;background:#f1f5f9;color:#475569;
+  padding:6px 2px 5px;border-radius:10px;cursor:pointer;min-height:44px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.tab .tab-name{font-size:13.5px;font-weight:600;white-space:nowrap;}
+.tab .tab-sub{font-size:10.5px;font-weight:600;color:#94a3b8;margin-top:2px;white-space:nowrap;}
+.tab .tab-sub.has{color:#dc2626;font-weight:800;}
+.tab.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px var(--accent-shadow);}
+.tab.active .tab-sub{color:rgba(255,255,255,.88);}
+.tab.active .tab-sub.has{color:#fff;}
+.overall-track{height:3px;width:100%;background:rgba(148,163,184,.16);overflow:hidden;}
+.overall-fill{height:100%;width:0;background:var(--accent-grad);border-radius:0 99px 99px 0;transition:width .35s ease;}
+
+/* ===== 主体 ===== */
+main{max-width:920px;margin:0 auto;padding:20px 18px 56px;padding-bottom:calc(56px + env(safe-area-inset-bottom));}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin:2px 2px 12px;flex-wrap:wrap;}
+.head-left{flex:1;min-width:180px;}
+.section-head h2{margin:0;font-size:18px;color:#1e293b;display:flex;align-items:center;gap:8px;line-height:1.4;flex-wrap:wrap;}
+.diamond{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:3px;background:var(--accent);margin-right:8px;vertical-align:1px;}
+.head-sub{font-size:12.5px;color:#94a3b8;font-weight:500;margin-top:4px;line-height:1.5;}
+.mini-btn{
+  border:1px solid #e2e8f0;background:#fff;color:#64748b;font-size:12px;font-weight:600;
+  padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s;
+}
+.mini-btn:active{background:#f1f5f9;}
+
+.card{
+  background:#fff;border-radius:16px;padding:21px 23px;
+  box-shadow:0 4px 20px rgba(15,23,42,.06);border:1px solid #eef2f8;margin-bottom:16px;
+}
+.card.anim{animation:fadeIn .22s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:13px;flex-wrap:wrap;}
+.badge{background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap;}
+.type{font-size:12px;color:#94a3b8;border:1px solid #e5eaf2;padding:3px 9px;border-radius:8px;white-space:nowrap;}
+.status{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+.status.ok{background:#eafaf0;color:#15803d;}
+.status.bad{background:#fdeeee;color:#b91c1c;}
+.status.rev{background:#fff7ed;color:#b45309;}
+.status.seen{background:#f1f5f9;color:#64748b;}
+.qtext{font-size:16.5px;line-height:1.8;color:#1e293b;margin-bottom:16px;font-weight:600;overflow-wrap:anywhere;word-break:break-word;}
+.qtitle{font-size:16.5px;line-height:1.75;color:#1e293b;margin-bottom:12px;font-weight:700;overflow-wrap:anywhere;word-break:break-word;}
+
+/* 选项 */
+.opts{display:flex;flex-direction:column;gap:10px;}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;min-height:48px;
+  padding:12px 14px;border-radius:12px;border:1.5px solid #e4e9f2;background:#fbfcfe;
+  color:#334155;font-size:15.5px;line-height:1.65;cursor:pointer;
+  transition:border-color .16s,background .16s,color .16s,opacity .16s;font-family:inherit;
+}
+.opt:active:not(:disabled){transform:scale(.995);}
+.opt:disabled{cursor:default;}
+.opt .letter{
+  flex:0 0 25px;width:25px;height:25px;line-height:23px;text-align:center;border-radius:7px;margin-top:1px;
+  background:#eef2f8;color:#64748b;font-size:13px;font-weight:700;border:1px solid #e2e8f0;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.opt .otext{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+.opt .mark{margin-left:auto;font-size:15px;font-weight:800;padding-left:4px;}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft);}
+.opt.picked .letter{background:var(--accent);color:#fff;border-color:var(--accent);}
+.opt.correct{border-color:#16a34a;background:#eafaf0;color:#15803d;}
+.opt.correct .letter{background:#16a34a;color:#fff;border-color:#16a34a;}
+.opt.wrong{border-color:#dc2626;background:#fdeeee;color:#b91c1c;}
+.opt.wrong .letter{background:#dc2626;color:#fff;border-color:#dc2626;}
+.opt.muted{opacity:.55;}
+
+.fb{margin-top:14px;font-size:14.5px;padding:10px 14px;border-radius:10px;line-height:1.65;}
+.fb.ok{background:#eafaf0;color:#15803d;font-weight:700;}
+.fb.bad{background:#fdeeee;color:#b91c1c;font-weight:700;}
+.fb.warn{background:#fff7ed;color:#b45309;font-weight:600;font-size:13.5px;}
+.fb b{font-weight:800;}
+.explain{
+  margin-top:10px;background:#f8fafc;border:1px solid #eef2f8;border-left:3px solid var(--accent);
+  border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.8;color:#475569;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.explain-title{font-size:12px;font-weight:800;color:var(--accent-dark);margin-bottom:3px;letter-spacing:.5px;display:flex;align-items:center;gap:5px;}
+
+/* 按钮 */
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;}
+.btn{
+  border:1.5px solid #e2e8f0;background:#fff;color:#475569;padding:9px 16px;min-height:42px;
+  border-radius:10px;font-size:14px;cursor:pointer;font-weight:600;
+  transition:background .16s,border-color .16s,color .16s,opacity .16s,box-shadow .16s;
+}
+.btn:active:not(:disabled){transform:scale(.985);}
+.btn:disabled{opacity:.42;cursor:not-allowed;}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px var(--accent-shadow);}
+.btn.warn{background:#fff7ed;border-color:#fed7aa;color:#c2410c;}
+.btn.danger{background:#dc2626;border-color:#dc2626;color:#fff;}
+.btn.ok{background:#16a34a;border-color:#16a34a;color:#fff;}
+.btn.ghost-ok{background:#f0fdf4;border-color:#bbf7d0;color:#15803d;}
+.btn.ghost-review{background:#fffbeb;border-color:#fde68a;color:#b45309;}
+.btn.self{padding:8px 13px;min-height:40px;font-size:13.5px;}
+.btn.self.active-ok{background:#15803d;border-color:#15803d;color:#fff;box-shadow:0 4px 10px rgba(21,128,61,.25);}
+.btn.self.active-rev{background:#b45309;border-color:#b45309;color:#fff;box-shadow:0 4px 10px rgba(180,83,9,.22);}
+.btn.restart{margin-left:auto;}
+@media (hover:hover){
+  .opt:hover:not(:disabled){border-color:var(--accent-border);background:var(--accent-soft2);}
+  .btn:hover:not(:disabled){border-color:#c7d6ee;background:#f8fafc;}
+  .btn.primary:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark);}
+  .btn.warn:hover:not(:disabled){background:#ffedd5;}
+  .btn.danger:hover:not(:disabled){background:#b91c1c;border-color:#b91c1c;}
+  .btn.ok:hover:not(:disabled){background:#15803d;border-color:#15803d;}
+  .btn.ghost-ok:hover:not(:disabled){background:#dcfce7;}
+  .btn.ghost-review:hover:not(:disabled){background:#fef3c7;}
+  .btn.self.active-ok:hover:not(:disabled){background:#166534;}
+  .btn.self.active-rev:hover:not(:disabled){background:#92400e;}
+  .mini-btn:hover{background:#f8fafc;border-color:#cbd5e1;}
+  .tab:hover:not(.active){background:#e2e8f0;}
+  .set-tab:hover:not(.active){background:#eef2f7;}
+}
+
+/* 主观题：答案、自评、案例题 */
+.reveal-wrap{margin-top:4px;display:flex;flex-wrap:wrap;gap:8px;}
+.reveal-btn{padding:11px 20px;font-size:14.5px;border-radius:11px;}
+.ans-box{
+  margin-top:14px;background:#f8fafc;border:1px solid #e8edf5;border-left:4px solid var(--accent);
+  border-radius:12px;padding:13px 15px;overflow-wrap:anywhere;word-break:break-word;
+}
+.ans-label{font-size:12px;font-weight:800;color:var(--accent-dark);margin-bottom:8px;letter-spacing:.4px;display:flex;align-items:center;gap:5px;}
+.ans-para{font-size:14.5px;line-height:1.9;color:#334155;margin:0 0 9px;overflow-wrap:anywhere;word-break:break-word;}
+.ans-para:last-child{margin-bottom:0;}
+.ans-line{font-size:14px;line-height:1.92;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;}
+.ans-line.sub{font-weight:700;color:#1e293b;margin-top:9px;}
+.ans-line.sub:first-child{margin-top:0;}
+.ans-line.debit{font-weight:500;color:#1e293b;}
+.ans-line.credit{font-weight:500;color:#1e293b;padding-left:2em;}
+.ans-line.cont-debit{padding-left:2em;}
+.ans-line.cont-credit{padding-left:4em;}
+.ans-line.gap{height:6px;}
+.self-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.self-label{font-size:13px;color:#64748b;font-weight:600;}
+
+.case-box{background:#f8fafc;border:1px solid #eef2f8;border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.case-label{font-size:11.5px;font-weight:800;color:var(--accent-dark);letter-spacing:.6px;margin-bottom:6px;}
+.case-p{font-size:15px;line-height:1.85;color:#334155;margin:0 0 8px;overflow-wrap:anywhere;word-break:break-word;}
+.case-p:last-child{margin-bottom:0;}
+.case-req{border-left:3px solid var(--accent-border);padding-left:10px;}
+.case-req .case-p{color:#1e293b;font-weight:500;}
+
+/* 完成横幅 */
+.done-banner{
+  background:linear-gradient(135deg,var(--accent-soft) 0%,#ffffff 78%);
+  border:1px solid var(--accent-border);border-radius:16px;padding:16px 18px;margin-bottom:16px;
+  box-shadow:0 4px 16px rgba(15,23,42,.05);
+}
+.done-top{display:flex;align-items:flex-start;gap:12px;}
+.done-emoji{font-size:28px;line-height:1.15;flex:0 0 auto;}
+.done-text{flex:1;min-width:0;}
+.done-text b{display:block;font-size:15.5px;color:#1e293b;margin-bottom:3px;}
+.done-text span{display:block;font-size:13px;color:#64748b;line-height:1.65;}
+.done-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+
+.empty{text-align:center;padding:48px 18px;}
+.empty .emoji{font-size:50px;margin-bottom:10px;line-height:1.2;}
+.empty h3{margin:0 0 8px;color:#334155;font-size:17px;}
+.empty p{margin:0;color:#94a3b8;font-size:14px;line-height:1.7;}
+
+.footer{text-align:center;color:#94a3b8;font-size:12.5px;padding:8px 18px 34px;padding-bottom:calc(34px + env(safe-area-inset-bottom));line-height:1.8;}
+.boot-note{max-width:920px;margin:18px auto 0;padding:14px 16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#9a3412;font-size:14px;line-height:1.8;text-align:center;}
+
+/* 自定义确认弹窗（避免 iOS 内嵌浏览器 confirm 失效） */
+.modal-mask{
+  display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:300;
+  background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  align-items:center;justify-content:center;padding:22px;
+}
+.modal-mask.show{display:flex;}
+.modal-card{
+  width:100%;max-width:360px;background:#fff;border-radius:18px;padding:22px 20px 18px;
+  box-shadow:0 20px 50px rgba(15,23,42,.25);text-align:center;animation:popIn .18s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:none;}}
+.modal-icon{font-size:34px;line-height:1.2;margin-bottom:6px;}
+.modal-card h3{margin:0 0 8px;font-size:17px;color:#1e293b;}
+.modal-card p{margin:0 0 16px;font-size:13.5px;line-height:1.75;color:#64748b;}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.modal-actions .btn{width:100%;min-height:44px;}
+body.no-scroll{overflow:hidden;}
+
+/* ===== 手机端（iPhone 优先） ===== */
+@media (max-width:640px){
+  .topbar-inner{padding-left:14px;padding-right:14px;padding-bottom:3px;padding-top:calc(9px + env(safe-area-inset-top));}
+  .brand{font-size:16px;}
+  .set-tabs{padding:5px 12px 8px;gap:6px;}
+  .set-tab{min-height:45px;border-radius:11px;}
+  .set-tab .set-name{font-size:14px;}
+  .set-tab .set-meta{font-size:10px;}
+  .tabs{padding:0 12px 9px;gap:4px;}
+  .tab{min-height:43px;border-radius:9px;padding:5px 1px 4px;}
+  .tab .tab-name{font-size:13px;}
+  .tab .tab-sub{font-size:10px;}
+  main{padding:15px 12px 44px;padding-bottom:calc(44px + env(safe-area-inset-bottom));}
+  .section-head{margin:1px 3px 11px;}
+  .section-head h2{font-size:17px;}
+  .head-sub{font-size:12px;}
+  .mini-btn{font-size:11.5px;padding:6px 9px;}
+  .card{padding:17px 15px;border-radius:15px;margin-bottom:14px;}
+  .qhead{margin-bottom:11px;gap:7px;}
+  .qtext{font-size:16px;line-height:1.8;margin-bottom:14px;}
+  .qtitle{font-size:16px;}
+  .opt{font-size:15px;padding:11px 12px;gap:10px;border-radius:11px;}
+  .opt .letter{flex:0 0 24px;width:24px;height:24px;line-height:22px;}
+  .fb{font-size:14px;padding:10px 12px;}
+  .explain{font-size:13.5px;padding:10px 12px;}
+  .nav{gap:8px;margin-top:15px;}
+  .btn{padding:9px 14px;font-size:14px;}
+  .btn.self{padding:8px 11px;font-size:13px;}
+  .ans-box{padding:12px 12px;border-radius:11px;}
+  .ans-para{font-size:14.5px;line-height:1.88;}
+  .ans-line{font-size:13.5px;line-height:1.9;}
+  .case-box{padding:11px 12px;}
+  .case-p{font-size:14.5px;line-height:1.82;}
+  .done-banner{padding:14px 14px;border-radius:15px;}
+  .done-emoji{font-size:25px;}
+  .done-actions .btn{flex:1;min-width:120px;}
+  .footer{font-size:12px;padding-left:14px;padding-right:14px;}
+}
+@media (max-width:360px){
+  .brand{font-size:15px;}
+  .tab .tab-name{font-size:12.5px;}
+  .tab .tab-sub{font-size:9.5px;}
+  .set-tab .set-name{font-size:13.5px;}
+  .card{padding:15px 13px;}
+  .qtext{font-size:15.5px;}
+  .opt{font-size:14.5px;}
+  .ans-line{font-size:13px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+
+</style>
+</head>
+<body data-set="s1">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="brand">📘 中级财务会计 · 复习答题</div>
+  </div>
+  <nav class="set-tabs" id="setTabs" aria-label="选择套卷"></nav>
+  <nav class="tabs" id="tabs" aria-label="选择题型"></nav>
+  <div class="overall-track"><div class="overall-fill" id="overallFill"></div></div>
+</header>
+
+<noscript>
+  <div class="boot-note">⚠️ 当前的文件预览没有运行页面脚本。<br>请点击右上角「···」选择在浏览器中打开，或用 Safari 打开本文件后再刷题。</div>
+</noscript>
+<main id="main"></main>
+<div class="footer">三套独立练习 · 单选 → 多选 → 判断 → 简答 → 综合 · 进度自动保存在本机</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-icon" id="modalIcon">↺</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" onclick="closeModal()">取消</button>
+      <button type="button" class="btn danger" id="modalOk" onclick="confirmModal()">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var STORAGE_KEY = "zk26271_quiz_all_v1";
+var SET_ORDER = ["s1", "s2", "s3"];
+var BANK = {"s1":{"name":"第一套","single":[{"no":1,"q":"企业将款项汇往外地开立采购专用账户时，应借记的会计科目是（　　）。","opts":[{"t":"应付账款"},{"t":"预付账款"},{"t":"其他货币资金"},{"t":"材料采购"}],"ans":[2],"exp":"汇往外地开立采购专户的款项属于“外埠存款”，通过“其他货币资金——外埠存款”核算。"},{"no":2,"q":"下列属于会计信息质量要求的是（　　）。","opts":[{"t":"货币计量"},{"t":"会计分期"},{"t":"持续经营"},{"t":"实质重于形式"}],"ans":[3],"exp":"货币计量、会计分期、持续经营属于会计基本假设（会计前提），实质重于形式属于会计信息质量要求。"},{"no":3,"q":"企业购入一项以公允价值计量且其变动计入其他综合收益的金融资产，支付的价款为 310 万元，其中包含已到期但尚未领取的现金股利 5 万元，另支付交易费用 3 万元。该项金融资产的入账价值为（　　）万元。","opts":[{"t":"302"},{"t":"305"},{"t":"308"},{"t":"310"}],"ans":[2],"exp":"入账价值 = 310 − 5 + 3 = 308（万元）。已到期未领取的股利单独作为应收项目；该类金融资产的交易费用计入初始确认金额。"},{"no":4,"q":"下列不属于企业金融资产的有（　　）。","opts":[{"t":"债权投资"},{"t":"应收账款"},{"t":"股票投资"},{"t":"预付账款"}],"ans":[3],"exp":"预付账款是未来取得商品或服务的权利，不是收取现金或其他金融资产的合同权利，不属于金融资产。"},{"no":5,"q":"某企业为增值税一般纳税人，购入原材料一批，增值税专用发票上注明的价款为 100 万元，增值税税额为 13 万元，另支付运费 1 万元（不考虑增值税），入库前挑选整理费 0.5 万元。该批原材料的入账成本为（　　）万元。","opts":[{"t":"100"},{"t":"101"},{"t":"101.5"},{"t":"114.5"}],"ans":[2],"exp":"入账成本 = 100 + 1 + 0.5 = 101.5（万元），可抵扣的增值税进项税额不计入成本。"},{"no":6,"q":"某企业采用先进先出法核算发出存货成本，期初结存甲材料 100 件，单价 20 元；本月购入甲材料 200 件，单价 22 元；本月领用甲材料 150 件，其发出成本为（　　）元。","opts":[{"t":"3 000"},{"t":"3 100"},{"t":"3 300"},{"t":"3 200"}],"ans":[1],"exp":"先进先出法下先发出期初结存 100 件，再发本月购入 50 件：100×20 + 50×22 = 2 000 + 1 100 = 3 100（元）。"},{"no":7,"q":"企业对存货采用计划成本核算时，“材料成本差异”科目借方反映的是（　　）。","opts":[{"t":"超支差异"},{"t":"节约差异"},{"t":"实际成本"},{"t":"计划成本"}],"ans":[0],"exp":"“材料成本差异”借方登记超支差异（实际成本大于计划成本）及结转的节约差异，贷方登记节约差异。"},{"no":8,"q":"企业本年末“其他应收款”账户余额为 200 万元，该部分“其他应收款”已计提坏账准备 15 万元，年末编制资产负债表时，其他应收款项目的金额为（　　）万元。","opts":[{"t":"200"},{"t":"185"},{"t":"215"},{"t":"210"}],"ans":[1],"exp":"资产负债表“其他应收款”项目按账面余额减去相应坏账准备后的净额列示：200 − 15 = 185（万元）。"},{"no":9,"q":"企业管理金融资产的业务模式中，仅以收取合同现金流量为目标的是（　　）。","opts":[{"t":"以公允价值计量且其变动计入当期损益的金融资产"},{"t":"以摊余成本计量的金融资产"},{"t":"以公允价值计量且其变动计入其他综合收益的金融资产"},{"t":"应收票据"}],"ans":[1],"exp":"同时满足“业务模式为仅收取合同现金流量”和“合同现金流量仅为本金及利息”两个条件的，分类为以摊余成本计量的金融资产。"},{"no":10,"q":"下列属于将一个会计主体持续的生产经营活动划分为若干个相等的会计期间的会计核算基本前提是（　　）。","opts":[{"t":"会计年度"},{"t":"会计分期"},{"t":"持续经营"},{"t":"会计主体"}],"ans":[1],"exp":"会计分期是指将企业持续经营的生产经营活动划分为若干相等的会计期间，以便分期结算账目和编制财务报表。"},{"no":11,"q":"企业外购不需要安装的固定资产，其入账成本不包括（　　）。","opts":[{"t":"购买价款"},{"t":"相关税费（不含可抵扣增值税）"},{"t":"运输费"},{"t":"安装费"}],"ans":[3],"exp":"不需要安装的固定资产不通过“在建工程”核算，安装费不构成本题资产的成本；若需安装，则安装费计入在建工程成本。"},{"no":12,"q":"企业外购的专利权应计入（　　）。","opts":[{"t":"固定资产"},{"t":"无形资产"},{"t":"长期待摊费用"},{"t":"递延收益"}],"ans":[1],"exp":"专利权属于无形资产。"},{"no":13,"q":"无形资产的初始计量应按照（　　）。","opts":[{"t":"公允价值"},{"t":"重置成本"},{"t":"历史成本"},{"t":"可变现净值"}],"ans":[2],"exp":"无形资产按取得时的实际成本（历史成本）进行初始计量。"},{"no":14,"q":"下列关于应付票据的说法中，不正确的是（　　）。","opts":[{"t":"应付票据包括商业承兑汇票和银行承兑汇票"},{"t":"应付票据到期支付时，应按账面余额结转"},{"t":"企业开出银行承兑汇票支付的手续费，应计入财务费用"},{"t":"企业无力支付到期的商业承兑汇票，应将应付票据的账面余额转入短期借款"}],"ans":[3],"exp":"无力支付到期的商业承兑汇票，应将“应付票据”账面余额转入“应付账款”；只有无力支付到期的银行承兑汇票（由银行垫付）才转入“短期借款”。"},{"no":15,"q":"企业确认应付职工薪酬时，应根据职工提供服务的受益对象，将其计入相关成本费用，下列说法中不正确的是（　　）。","opts":[{"t":"基本生产工人的工资计入生产成本"},{"t":"车间管理人员的工资计入制造费用"},{"t":"行政管理人员的工资计入管理费用"},{"t":"销售人员的工资计入管理费用"}],"ans":[3],"exp":"销售人员的工资应计入“销售费用”。"}],"multi":[{"no":1,"q":"企业将金融资产划分为以摊余成本计量的金融资产时，需要符合的条件有（　　）。","opts":[{"t":"企业管理该金融资产的业务模式是以收取合同现金流量为目标"},{"t":"企业管理该金融资产的业务模式既以收取合同现金流量为目标又以出售该金融资产为目标"},{"t":"该金融资产的合同条款规定，在特定日期产生的现金流量，仅为对本金和以未偿付本金金额为基础的利息的支付"},{"t":"企业管理该金融资产的业务模式是以出售该金融资产为目标"},{"t":"为了消除会计错配"}],"ans":[0,2],"exp":"划分为以摊余成本计量需同时满足业务模式测试（仅收取合同现金流量）和现金流量特征测试（本金加利息）。B 对应“以公允价值计量且其变动计入其他综合收益”，D、E 属其他分类情形。"},{"no":2,"q":"下列应通过“财务费用”科目核算的有（　　）。","opts":[{"t":"短期借款的利息支出"},{"t":"银行活期存款利息收入"},{"t":"签发银行承兑汇票支付的手续费"},{"t":"外汇汇兑损益"},{"t":"财务经理的工资费用"}],"ans":[0,1,2,3],"exp":"财务费用包括利息支出（减利息收入）、汇兑损益、支付给金融机构的手续费等；财务经理工资计入管理费用。"},{"no":3,"q":"资产具有以下几个方面的基本特征（　　）。","opts":[{"t":"资产是由于过去的交易或事项所引起的"},{"t":"资产必须是投资者投入的"},{"t":"资产预期能够给企业带来经济利益"},{"t":"资产是企业拥有或控制的"},{"t":"资产必须是向债权人借入的"}],"ans":[0,2,3],"exp":"资产是由过去交易或事项形成、由企业拥有或控制、预期会给企业带来经济利益的资源。"},{"no":4,"q":"下列应通过“管理费用”科目核算的有（　　）。","opts":[{"t":"业务招待费"},{"t":"行政管理部门负担的工会经费"},{"t":"商品维修费"},{"t":"董事会成员的津贴"},{"t":"销售机构人员的工资"}],"ans":[0,1,3],"exp":"商品维修费、销售机构人员工资计入销售费用。"},{"no":5,"q":"下列各项中属于应付票据核算的票据有（　　）。","opts":[{"t":"银行汇票"},{"t":"商业承兑汇票"},{"t":"银行本票"},{"t":"支票"},{"t":"银行承兑汇票"}],"ans":[1,4],"exp":"“应付票据”核算商业承兑汇票和银行承兑汇票；银行汇票、银行本票属于其他货币资金，支票通过银行存款核算。"}],"judge":[{"no":1,"q":"企业为特定客户设计产品所发生的可直接确定的设计费用，应计入当期损益，不应计入存货成本。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"应计入存货成本。"},{"no":2,"q":"存货采购过程中发生的合理损耗，应从存货总成本中扣除，不计入存货成本。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"合理损耗计入存货采购成本，不扣减总成本（只是提高单位成本）。"},{"no":3,"q":"债权投资发生减值时，应借记“信用减值损失”，贷记“债权投资减值准备”。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""},{"no":4,"q":"一次还本付息的债权投资，持有期间的利息计入“应收利息”科目。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"应计入“债权投资——应计利息”；分期付息的才计入“应收利息”。"},{"no":5,"q":"固定资产的使用寿命超过一个会计年度，所以所有使用寿命超过一年的资产都属于固定资产。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"固定资产还需为生产商品、提供劳务、出租或经营管理而持有，且使用寿命超过一个会计年度；部分长期资产（如无形资产）不属于固定资产。"},{"no":6,"q":"企业外购固定资产时，发生的可抵扣增值税进项税额应计入固定资产成本。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"可抵扣的进项税额不计入成本，计入“应交税费——应交增值税（进项税额）”。"},{"no":7,"q":"企业自创的商誉，应作为无形资产入账核算。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"自创商誉不能可靠计量，不确认入账；只有企业合并中确认的商誉才予以确认（且不作为无形资产）。"},{"no":8,"q":"使用寿命不确定的无形资产，不需要进行摊销，但至少应于每年年末进行减值测试。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""},{"no":9,"q":"备抵法是指按期估计坏账损失，计入当期损益，同时建立坏账准备，待实际发生坏账时，冲销已计提的坏账准备和相应的应收款项。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""},{"no":10,"q":"企业发生的坏账损失，采用备抵法核算和直接转销法核算，对当期利润的影响相同。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"备抵法在计提时即计入信用减值损失，直接影响各期利润；直接转销法在实际发生坏账时一次计入损益，两者对当期利润的影响不同。"}],"short":[{"no":1,"q":"简述资产的特征及其确认条件？","ansLines":["资产的特征：①资产是由企业过去的交易或事项形成的；②资产由企业拥有或控制；③资产预期会给企业带来经济利益（是一种资源）。","资产的确认条件：①符合资产的定义；②与该资源有关的经济利益很可能流入企业；③该资源的成本或价值能够可靠地计量。"]},{"no":2,"q":"现金流量表的含义及内容？","ansLines":["含义：现金流量表是反映企业一定会计期间现金和现金等价物流入和流出情况的财务报表（动态报表）。编制基础为收付实现制，用以评价企业获取现金和现金等价物的能力，据以预测未来现金流量、评估偿债能力和支付股利能力。","内容：①经营活动产生的现金流量；②投资活动产生的现金流量；③筹资活动产生的现金流量；④汇率变动对现金及现金等价物的影响；⑤现金及现金等价物净增加额；⑥期初、期末现金及现金等价物余额。此外还包括补充资料：将净利润调节为经营活动现金流量、不涉及现金收支的重大投资和筹资活动、现金及现金等价物净变动情况等。"]}],"comp":[{"no":1,"title":"交易性金融资产的取得、股利、公允价值变动与处置","material":["资料：2025 年 3 月 6 日，蓝天公司支付价款 2 760 000 元（含交易费用 60 000 元和已宣告但尚未发放的现金股利 300 000 元），购入甲公司发行的股票 200 000 股，占甲公司有表决权股份的 3%。4 月 6 日，蓝天公司收到上述现金股利。2025 年 12 月 31 日，该股票市价为每股 14 元。2026 年 1 月 18 日，蓝天公司以 3 000 000 元的价格将该项股票全部转让。该股票分类为以公允价值计量且其变动计入当期损益的金融资产。"],"require":["要求：（1）编制取得该股票的会计分录；（2）编制收到现金股利的会计分录；（3）编制该股票公允价值变动的会计分录；（4）编制转让该股票的会计分录。"],"ansLines":["（1）取得时（成本 = 2 760 000 − 60 000 − 300 000 = 2 400 000 元）","借：交易性金融资产——成本　2 400 000","应收股利　300 000","投资收益　60 000","贷：银行存款　2 760 000","（2）收到现金股利","借：银行存款　300 000","贷：应收股利　300 000","（3）期末公允价值变动（200 000 × 14 = 2 800 000 元；变动 = 2 800 000 − 2 400 000 = 400 000 元）","借：交易性金融资产——公允价值变动　400 000","贷：公允价值变动损益　400 000","（4）转让（售价 3 000 000 − 账面价值 2 800 000 = 200 000 元）","借：银行存款　3 000 000","贷：交易性金融资产——成本　2 400 000","交易性金融资产——公允价值变动　400 000","投资收益　200 000"]},{"no":2,"title":"两项履约义务的合同价款分摊","material":["资料：2026 年 5 月 10 日，蓝天公司与客户签订合同，向其销售 M、N 两项商品，M 商品单独售价 5 000 元，N 商品单独售价 20 000 元，合同总价款 24 000 元。M 商品于合同开始日交付，N 商品在两个月之后交付，两项商品全部交付后蓝天公司才有权收取 24 000 元合同对价。M、N 分别构成单项履约义务，控制权在交付时转移，不考虑相关税费。"],"require":["要求：（1）计算 M、N 商品各自分摊的合同价款；（2）编制交付 M 商品时的会计分录；（3）编制交付 N 商品时的会计分录。"],"ansLines":["（1）分摊合同价款（单独售价合计 = 5 000 + 20 000 = 25 000 元）","M 商品：24 000 × 5 000 ÷ 25 000 = 4 800 元","N 商品：24 000 × 20 000 ÷ 25 000 = 19 200 元","（2）交付 M 商品时（已履约但收款权取决于 N 商品交付，形成合同资产）","借：合同资产　4 800","贷：主营业务收入　4 800","（3）交付 N 商品时","借：应收账款　24 000","贷：合同资产　4 800","主营业务收入　19 200"]},{"no":3,"title":"职工薪酬的计提与发放","material":["资料：恒利公司 2025 年 6 月应付职工工资总额为 346 200 元，其中生产工人工资 162 000 元，车间管理人员工资 68 760 元，行政管理人员工资 81 200 元，专职销售人员工资 34 240 元。6 月工资于 7 月 5 日实际发放，扣除代职工支付的房租 46 000 元，实际发放 300 200 元，以银行存款支付。"],"require":["要求：（1）编制 6 月计提工资的会计分录；（2）编制 7 月实际发放工资的会计分录。"],"ansLines":["（1）6 月计提工资","借：生产成本　162 000","制造费用　68 760","管理费用　81 200","销售费用　34 240","贷：应付职工薪酬——工资　346 200","（2）7 月实际发放","借：应付职工薪酬——工资　346 200","贷：银行存款　300 200","其他应付款——代扣房租　46 000"]},{"no":4,"title":"内部研发支出的会计处理","material":["资料：白云公司 2025 年 10 月初批准自行研究开发一项新专利技术。2025 年年末，该项研究发生材料费 3 000 000 元、人工费用 500 000 元、专用设备折旧 150 000 元，共计 3 650 000 元，其中符合资本化条件的开发支出为 3 030 000 元，其余费用化。2025 年末专利技术达到预定用途，形成无形资产。"],"require":["要求：（1）编制发生研发支出的会计分录；（2）编制 2025 年末结转费用化支出的会计分录；（3）编制形成无形资产的会计分录。"],"ansLines":["费用化金额 = 3 650 000 − 3 030 000 = 620 000 元。","（1）发生研发支出","借：研发支出——费用化支出　620 000","研发支出——资本化支出　3 030 000","贷：原材料　3 000 000","应付职工薪酬　500 000","累计折旧　150 000","（2）期末结转费用化支出","借：管理费用　620 000","贷：研发支出——费用化支出　620 000","（3）形成无形资产","借：无形资产　3 030 000","贷：研发支出——资本化支出　3 030 000"]},{"no":5,"title":"存货、销售退回、工作量法折旧、非货币性福利与主要责任人判断","material":["资料一：阳光公司月末结存 A 材料的计划成本为 30 000 元，成本差异率为 1%，该材料的市场价格为 29 500 元。","资料二：阳光公司以每件 100 元的价格销售 40 件 B 产品，收到 4 000 元货款。按合同客户可在 30 天内退回无损坏产品并获现金退款，阳光公司预计有 2 件 B 产品被退回。","资料三：阳光公司 2025 年 12 月 31 日购买一台设备专门用于生产 B 产品，原值 200 000 元，预计总产量 40 000 件，预计净残值为 0，采用工作量法，2026 年 1 月实际产量 100 件。","资料四：阳光公司为增值税一般纳税人，销售 B 产品适用税率 13%，以自产 B 产品作为福利发给 50 名生产工人，每人一件，每件不含税售价 100 元，成本 70 元。","资料五：花朵旅行社与南方航空公司协商以折扣价购买一定数量机票，无论能否转售均须支付；旅行社自主决定向哪位旅客出售机票及售价，并协助旅客解决对航空公司服务的投诉。"],"require":["要求：（1）计算该批材料的实际成本并说明是否发生减值；（2）计算应确认的收入金额并说明不能确认部分计入哪个账户；（3）计算设备 2026 年 1 月折旧额并说明计入哪个成本费用类账户；（4）计算应确认的非货币性福利金额；（5）分析旅行社属于主要责任人还是代理人。"],"ansLines":["（1）实际成本 = 30 000 ×（1 + 1%）= 30 300 元。可变现净值（市场价格）29 500 元低于实际成本 30 300 元，发生减值 800 元，应计提存货跌价准备：","借：资产减值损失　800","贷：存货跌价准备　800","（2）应确认收入 =（40 − 2）× 100 = 3 800 元；不能确认的 2 × 100 = 200 元计入“预计负债（应付退货款）”账户。","借：银行存款（或应收账款）　4 000","贷：主营业务收入　3 800","预计负债——应付退货款　200","同时：借：主营业务成本　2 660（38×70，B 产品成本按资料四的 70 元/件计算）","应收退货成本　140（2×70）","贷：库存商品　2 800","（3）单位工作量折旧额 = 200 000 ÷ 40 000 = 5（元/件）；2026 年 1 月折旧额 = 100 × 5 = 500 元，计入“制造费用”（设备专门用于生产 B 产品）。","（4）非货币性福利金额 = 50 × 100 ×（1 + 13%）= 5 650 元。","借：生产成本　5 650","贷：应付职工薪酬——非货币性福利　5 650","发放时：借：应付职工薪酬——非货币性福利　5 650","贷：主营业务收入　5 000","应交税费——应交增值税（销项税额）　650","同时：借：主营业务成本　3 500","贷：库存商品　3 500","（5）花朵旅行社在转让机票之前已取得对机票的控制权（承担存货风险、自主决定客户和售价），属于主要责任人，应按总额确认收入。"]}]},"s2":{"name":"第二套","single":[{"no":1,"q":"下列各项中，不属于其他货币资金核算内容的是（　　）。","opts":[{"t":"银行汇票存款"},{"t":"银行本票存款"},{"t":"库存现金"},{"t":"信用证保证金存款"}],"ans":[2],"exp":"其他货币资金包括外埠存款、银行汇票存款、银行本票存款、信用卡存款、信用证保证金存款、存出投资款等；库存现金单独核算。"},{"no":2,"q":"某企业赊销商品一批，价款 100 000 元，增值税税率 13%，现金折扣条件为“2/10，n/30”，企业按总价法核算，该笔业务确认的应收账款金额为（　　）元。","opts":[{"t":"100 000"},{"t":"111 000"},{"t":"113 000"},{"t":"98 000"}],"ans":[2],"exp":"总价法下按扣除现金折扣前的总价确认应收账款：100 000 ×（1+13%）= 113 000（元）。"},{"no":3,"q":"某企业 2025 年 12 月 31 日，甲材料的账面余额为 100 万元，可变现净值为 95 万元，此前未计提存货跌价准备。则该企业应计提的存货跌价准备为（　　）万元。","opts":[{"t":"0"},{"t":"5"},{"t":"95"},{"t":"100"}],"ans":[1],"exp":"应计提存货跌价准备 = 100 − 95 = 5（万元）。"},{"no":4,"q":"企业为特定客户设计产品发生的可直接确定的设计费用，应计入（　　）。","opts":[{"t":"销售费用"},{"t":"管理费用"},{"t":"存货成本"},{"t":"财务费用"}],"ans":[2],"exp":"为特定客户设计产品发生的、可直接确定的设计费用计入存货成本。"},{"no":5,"q":"2026 年 1 月 1 日，企业购入 5 年期公司债券，划分为债权投资，支付价款 1 050 万元（含交易费用 50 万元），债券面值 1 000 万元，票面利率 5%。该债券“债权投资——利息调整”的初始入账金额为（　　）。","opts":[{"t":"借方 50 万元"},{"t":"贷方 50 万元"},{"t":"借方 1 000 万元"},{"t":"贷方 1 000 万元"}],"ans":[0],"exp":"初始投资成本 1 050 万元大于面值 1 000 万元，属溢价购入，差额 50 万元计入“债权投资——利息调整”借方。"},{"no":6,"q":"以摊余成本计量的金融资产，后续利息收入的计算应采用（　　）。","opts":[{"t":"票面利率"},{"t":"实际利率"},{"t":"市场利率"},{"t":"基准利率"}],"ans":[1],"exp":"按实际利率法，以实际利率乘以期初摊余成本计算利息收入。"},{"no":7,"q":"企业盘盈的固定资产，应计入的会计科目是（　　）。","opts":[{"t":"营业外收入"},{"t":"以前年度损益调整"},{"t":"待处理财产损溢"},{"t":"资本公积"}],"ans":[1],"exp":"固定资产盘盈作为前期差错处理，通过“以前年度损益调整”核算。"},{"no":8,"q":"企业出售固定资产时，结转的固定资产清理净损失应计入（　　）。","opts":[{"t":"管理费用"},{"t":"营业外支出"},{"t":"资产处置损益"},{"t":"其他业务成本"}],"ans":[2],"exp":"出售、转让固定资产产生的净损益计入“资产处置损益”；报废、毁损的净损失才计入营业外支出。"},{"no":9,"q":"企业将一项无形资产对外捐赠，应计入（　　）。","opts":[{"t":"营业外支出"},{"t":"其他业务成本"},{"t":"管理费用"},{"t":"资产处置损益"}],"ans":[0],"exp":"对外捐赠属于非日常活动产生的损失，计入营业外支出。"},{"no":10,"q":"企业转让无形资产使用权取得的收入应计入（　　）。","opts":[{"t":"主营业务收入"},{"t":"其他业务收入"},{"t":"营业外收入"},{"t":"投资收益"}],"ans":[1],"exp":"转让使用权（出租）取得租金收入属于日常活动中的其他业务，计入其他业务收入；转让所有权（出售）的净损益计入资产处置损益。"},{"no":11,"q":"一般纳税人销售一般货物，适用的增值税征收率一般为（　　）。","opts":[{"t":"13%"},{"t":"9%"},{"t":"6%"},{"t":"3%"}],"ans":[0],"exp":"一般纳税人销售一般货物适用 13% 的税率（本题按“适用税率”理解作答；征收率 3% 适用于小规模纳税人和一般纳税人简易计税项目）。"},{"no":12,"q":"企业将自产产品用于职工福利，视同销售业务应确认（　　）。","opts":[{"t":"仅结转成本，不确认收入"},{"t":"确认主营业务收入及销项税额"},{"t":"计入营业外支出"},{"t":"计入管理费用不做税务处理"}],"ans":[1],"exp":"自产产品用于职工福利视同销售，按公允价值确认主营业务收入并计算销项税额，同时结转成本。"},{"no":13,"q":"影响留存收益总额增减变动的是（　　）。","opts":[{"t":"资本公积转增资本"},{"t":"盈余公积转增股本"},{"t":"提取盈余公积"},{"t":"盈余公积补亏"}],"ans":[1],"exp":"留存收益 = 盈余公积 + 未分配利润。盈余公积转增股本使留存收益减少；提取盈余公积、盈余公积补亏均为留存收益内部变动，总额不变；资本公积转增资本不影响留存收益。"},{"no":14,"q":"企业注销库存股时，股本按（　　）金额冲减。","opts":[{"t":"回购价"},{"t":"股票面值总额"},{"t":"市价"},{"t":"平均成本"}],"ans":[1],"exp":"注销库存股时，按股票面值总额冲减股本，回购价与面值的差额依次冲减资本公积（股本溢价）、盈余公积、未分配利润。"},{"no":15,"q":"短期借款利息按月计提、按季支付，季末支付利息时应借记（　　）。","opts":[{"t":"财务费用"},{"t":"应付利息"},{"t":"财务费用和应付利息"},{"t":"短期借款"}],"ans":[2],"exp":"季末支付时，前两个月已计提的利息冲减“应付利息”，当月未计提的利息直接计入“财务费用”。"}],"multi":[{"no":1,"q":"下列关于以公允价值计量且其变动计入当期损益的金融资产的表述中，不正确的有（　　）。","opts":[{"t":"应当按照取得时支付的全部价款作为初始确认金额"},{"t":"应当按照取得时的公允价值和相关交易费用之和作为初始确认金额"},{"t":"持有期间取得的实际利息，应当计入投资收益"},{"t":"资产负债表日，应当以公允价值计量，且公允价值变动计入资本公积"},{"t":"处置时，确认的投资收益为取得的价款与该金融资产账面价值之间的差额"}],"ans":[0,1,3],"exp":"初始确认金额为公允价值（不含已宣告未发放的股利、已到期未领取的利息），交易费用计入投资收益；公允价值变动计入“公允价值变动损益”而非资本公积。C、E 表述正确。"},{"no":2,"q":"为使外购固定资产达到预定可使用状态所发生的可归属于该项资产成本的费用包括（　　）。","opts":[{"t":"专业人员服务费"},{"t":"安装费"},{"t":"装卸费"},{"t":"运输费"},{"t":"增值税"}],"ans":[0,1,2,3],"exp":"可抵扣的增值税进项税额不计入固定资产成本。"},{"no":3,"q":"收入核算可设置的会计科目有（　　）。","opts":[{"t":"资产处置损益"},{"t":"主营业务收入"},{"t":"坏账准备"},{"t":"合同履约成本"},{"t":"合同负债"}],"ans":[1,3,4],"exp":"收入准则下可设置主营业务收入、其他业务收入、合同资产、合同负债、合同履约成本、合同取得成本等科目。"},{"no":4,"q":"构成留存收益的有（　　）。","opts":[{"t":"实收资本"},{"t":"盈余公积"},{"t":"资本公积"},{"t":"股本"},{"t":"未分配利润"}],"ans":[1,4],"exp":"留存收益包括盈余公积和未分配利润。"},{"no":5,"q":"下列各项属于流动负债的有（　　）。","opts":[{"t":"预收账款"},{"t":"应付账款"},{"t":"应付债券"},{"t":"应付股利"},{"t":"短期借款"}],"ans":[0,1,3,4],"exp":"应付债券属于非流动负债。"}],"judge":[{"no":1,"q":"企业库存现金可以用于支付一切款项，不受结算起点的限制。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"超过结算起点的款项应通过银行转账支付，库存现金主要用于零星支出。"},{"no":2,"q":"其他货币资金与银行存款一样，均可以随时用于支付结算。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"其他货币资金具有特定用途（如外埠存款、信用证保证金），不能随时用于日常支付结算。"},{"no":3,"q":"商品流通企业在采购商品过程中发生的运输费、装卸费，金额较小的，可以直接计入当期销售费用，不计入存货成本。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":"存货准则允许商品流通企业将金额较小的进货费用在发生时直接计入销售费用。"},{"no":4,"q":"企业期末对存货进行计量时，若同一类存货中一部分有合同价格约定，另一部分没有合同价格，应统一按成本与可变现净值孰低计量，无需分别处理。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"有合同约定的部分按合同价格确定可变现净值，没有合同约定的部分按一般销售价格确定，应分别计算。"},{"no":5,"q":"其他债权投资公允价值变动应计入当期损益。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"计入其他综合收益。"},{"no":6,"q":"交易性金融资产持有期间取得的现金股利，应计入投资收益。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""},{"no":7,"q":"已达到预定可使用状态但尚未办理竣工决算的固定资产，应按暂估价值计提折旧，办理竣工决算后无需调整折旧额。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"办理竣工决算后应按实际成本调整暂估价值，并相应调整已计提的折旧额。"},{"no":8,"q":"工作量法计提折旧时，折旧额仅与固定资产的实际工作量相关，与使用年限无关。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":"工作量法按实际工作量乘以单位工作量折旧额计算，不按年限平均。"},{"no":9,"q":"无形资产减值损失一经确认，在以后会计期间不得转回。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""},{"no":10,"q":"已计提减值准备的无形资产，后续摊销应以扣除减值准备后的账面价值为基础计算。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""}],"short":[{"no":1,"q":"会计的基本特征？","ansLines":["①会计以货币作为主要计量单位（辅以实物、劳动计量）；②会计对特定主体（会计主体）的经济活动进行核算和监督；③会计具有连续性、系统性、全面性和综合性；④会计以合法凭证为依据，具有一整套专门的核算方法（设置账户、复式记账、填制审核凭证、登记账簿、成本计算、财产清查、编制财务报表）；⑤会计以提高经济效益为目的，提供以财务信息为主的经济信息。"]},{"no":2,"q":"结合法律法规，列举五项财务报表列报的基本要求？","ansLines":["依据《企业会计准则第 30 号——财务报表列报》及《会计法》等规定：","以持续经营为基础列报。企业应以持续经营为基础编制财务报表；如以其他基础编制，应说明理由。","除现金流量表外，财务报表应按权责发生制基础编制。","列报项目在各会计期间应保持一致（一致性、可比性），除非准则要求变更或变更后能提供更可靠、更相关的信息，并披露变更情况。","按重要性和项目性质分别列报：性质或功能不同的项目应单独列报；性质或功能类似的项目可以汇总列报，但重要的项目不得汇总；不得以相互抵销后的净额列报（资产与负债、收入与费用不得相互抵销，除非其他准则另有规定）。","提供比较信息：至少应提供上一可比会计期间的比较数据（及相关说明）。","财务报表应真实、完整、及时地反映企业的财务状况、经营成果和现金流量，并按准则要求充分披露附注信息。"]}],"comp":[{"no":1,"title":"指定为以公允价值计量且其变动计入其他综合收益的非交易性权益工具投资","material":["资料：2025 年 4 月 16 日，太阳公司支付价款 1 530 000 元（含交易费用 30 000 元和已宣告但尚未发放的现金股利 100 000 元），购入甲公司股票 300 000 股，占甲公司有表决权股份的 5%。5 月 16 日收到上述现金股利。2025 年 12 月 31 日该股票市价为每股 5 元。2026 年 2 月 16 日，太阳公司以 1 700 000 元的价格将股票全部转让。太阳公司将其指定为以公允价值计量且其变动计入其他综合收益的非交易性权益工具投资，按 10% 提取法定盈余公积，不考虑其他因素。"],"require":["要求：（1）编制取得股票的会计分录；（2）编制收到现金股利的会计分录；（3）编制公允价值变动的会计分录；（4）编制转让股票的会计分录。"],"ansLines":["（1）取得时（成本 = 1 530 000 − 100 000 = 1 400 000 元，交易费用计入成本）","借：其他权益工具投资——成本　1 400 000","应收股利　100 000","贷：银行存款　1 530 000","（2）收到现金股利","借：银行存款　100 000","贷：应收股利　100 000","（3）期末公允价值变动（300 000 × 5 = 1 500 000 元；变动 = 1 500 000 − 1 400 000 = 100 000 元）","借：其他权益工具投资——公允价值变动　100 000","贷：其他综合收益　100 000","（4）转让（售价 1 700 000 − 账面价值 1 500 000 = 200 000 元，计入留存收益）","借：银行存款　1 700 000","贷：其他权益工具投资——成本　1 400 000","其他权益工具投资——公允价值变动　100 000","盈余公积　20 000","利润分配——未分配利润　180 000","同时结转原计入其他综合收益的金额：","借：其他综合收益　100 000","贷：盈余公积　10 000","利润分配——未分配利润　90 000"]},{"no":2,"title":"交易价格的分摊（A、B、C 三产品）","material":["资料：正阳公司与客户签订合同出售 A、B、C 三样产品，交易总价 100 万元。A、B、C 单独售价分别为 40 万元、55 万元、45 万元，合计 140 万元。A 产品通常不折扣，B、C 产品通常合并按 60 万元销售。"],"require":["要求：计算 A、B、C 产品应分配的交易价格。"],"ansLines":["A 产品单独售价 40 万元与其折扣后价格一致（通常不折扣），直接按单独售价分配 40 万元；剩余 100 − 40 = 60 万元在 B、C 之间按单独售价比例（55∶45）分摊。","A 产品 = 40 万元","B 产品 = 60 × 55 ÷（55 + 45）= 33 万元","C 产品 = 60 × 45 ÷（55 + 45）= 27 万元"]},{"no":3,"title":"内部研发支出与无形资产摊销","material":["资料：太阳公司 2026 年 8 月初批准自行研究开发一项新专利技术。2026 年年末，该项研究发生材料费 2 000 000 元、人工费用 400 000 元，共计 2 400 000 元，其中符合资本化条件的开发支出为 2 200 000 元，其余费用化。2026 年末专利技术达到预定用途形成无形资产，当年计提摊销 20 000 元。"],"require":["要求：（1）编制发生研发支出的会计分录；（2）编制 2026 年末结转费用化支出的会计分录；（3）编制形成无形资产的会计分录；（4）编制计提摊销的会计分录。"],"ansLines":["费用化金额 = 2 400 000 − 2 200 000 = 200 000 元。","（1）发生研发支出","借：研发支出——费用化支出　200 000","研发支出——资本化支出　2 200 000","贷：原材料　2 000 000","应付职工薪酬　400 000","（2）结转费用化支出","借：管理费用　200 000","贷：研发支出——费用化支出　200 000","（3）形成无形资产","借：无形资产　2 200 000","贷：研发支出——资本化支出　2 200 000","（4）计提摊销","借：管理费用（制造费用等）　20 000","贷：累计摊销　20 000"]},{"no":4,"title":"年数总和法计提折旧","material":["资料：恒通公司一台固定资产原值 35 万元，预计净残值 5 万元，预计可使用年限 5 年。"],"require":["要求：用年数总和法计算五年各年折旧额（写出计算步骤）。"],"ansLines":["应计折旧总额 = 35 − 5 = 30（万元）；年数总和 = 1 + 2 + 3 + 4 + 5 = 15。","第 1 年：30 × 5/15 = 10 万元","第 2 年：30 × 4/15 = 8 万元","第 3 年：30 × 3/15 = 6 万元","第 4 年：30 × 2/15 = 4 万元","第 5 年：30 × 1/15 = 2 万元","五年合计 30 万元，等于应计折旧总额。"]},{"no":5,"title":"材料成本差异、销售退回、工作量法折旧、未决诉讼与主要责任人判断","material":["资料一：太阳公司月初结存 M 材料计划成本 150 000 元，材料成本差异为超支 3 200 元；当月入库 M 材料计划成本 350 000 元，材料成本差异为节约 2 000 元。","资料二：太阳公司以每件 200 元的价格销售 80 件 N 产品，每件单位成本 60 元。按合同客户可在 30 天内退回无损坏产品并获现金退款，太阳公司预计有 4 件被退回。","资料三：太阳公司 2025 年 12 月 31 日购买一台设备专门用于行政管理，原值 400 000 元，预计可使用 50 000 小时，预计净残值为 0，采用工作量法，2026 年 1 月实际使用 360 小时。","资料四：2025 年 12 月 16 日，太阳公司因合同违约被丙公司起诉，至 12 月 31 日尚未接到法院判决，太阳公司预计最终判决很可能对自己不利。预计赔偿金额为 500 000—800 000 元的某一金额，且该区间内每个金额的可能性大致相同。","资料五：太阳公司与某商场协商以折扣价购买一定数量的购物卡，无论能否转售均须支付；太阳公司自主决定向哪些顾客出售购物卡及售价。"],"require":["要求：（1）计算材料成本差异率并说明是超支还是节约；（2）计算应结转的主营业务成本金额并说明不能结转部分计入哪个账户；（3）计算设备 2026 年 1 月折旧额并说明计入哪个成本费用类账户；（4）计算应确认的预计负债金额；（5）分析太阳公司属于主要责任人还是代理人。"],"ansLines":["（1）材料成本差异率 =（3 200 − 2 000）÷（150 000 + 350 000）× 100% = 1 200 ÷ 500 000 × 100% = +0.24%，为超支差异。","（2）应结转主营业务成本 =（80 − 4）× 60 = 4 560 元；不能结转的 4 件成本 4 × 60 = 240 元计入“应收退货成本”账户。","借：银行存款（或应收账款）　16 000","贷：主营业务收入　15 200","预计负债——应付退货款　800","同时：借：主营业务成本　4 560","应收退货成本　240","贷：库存商品　4 800","（3）单位小时折旧额 = 400 000 ÷ 50 000 = 8（元/小时）；2026 年 1 月折旧额 = 360 × 8 = 2 880 元，计入“管理费用”（行政管理用设备）。","（4）赔偿金额在区间内且各金额可能性相同，应取区间上下限的平均数：（500 000 + 800 000）÷ 2 = 650 000 元。","借：营业外支出　650 000","贷：预计负债　650 000","（5）太阳公司在出售购物卡前已取得对购物卡的控制权（承担转售不出去的风险、自主定价、自主选择客户），属于主要责任人，应按总额确认收入。"]}]},"s3":{"name":"第三套","single":[{"no":1,"q":"在现金清查中发现现金短缺，经查属于出纳人员责任，应由出纳人员赔偿的部分，应计入（　　）。","opts":[{"t":"管理费用"},{"t":"营业外支出"},{"t":"其他应收款"},{"t":"财务费用"}],"ans":[2],"exp":"应由责任人赔偿的现金短缺，借记“其他应收款”。"},{"no":2,"q":"企业预收账款业务不多时，可以将预收的款项计入（　　）科目核算。","opts":[{"t":"应收账款借方"},{"t":"应收账款贷方"},{"t":"应付账款借方"},{"t":"应付账款贷方"}],"ans":[1],"exp":"预收业务不多时，可不设“预收账款”科目，将预收款项记入“应收账款”的贷方。"},{"no":3,"q":"下列各项中，不属于企业存货的是（　　）。","opts":[{"t":"委托加工物资"},{"t":"工程物资"},{"t":"库存商品"},{"t":"在途物资"}],"ans":[1],"exp":"工程物资用于在建工程，不属于存货，应在“工程物资”项目单独列示。"},{"no":4,"q":"企业外购存货发生的下列支出中，应计入存货成本的是（　　）。","opts":[{"t":"入库后的仓储费用"},{"t":"运输途中的合理损耗"},{"t":"可抵扣的增值税进项税额"},{"t":"采购人员的差旅费"}],"ans":[1],"exp":"运输途中的合理损耗计入存货采购成本（不扣减）；入库后仓储费、可抵扣进项税、采购人员差旅费均不计入存货成本。"},{"no":5,"q":"以公允价值计量且其变动计入其他综合收益的非交易性权益工具投资，处置时，原计入其他综合收益的累计公允价值变动应转入（　　）。","opts":[{"t":"投资收益"},{"t":"留存收益"},{"t":"公允价值变动损益"},{"t":"资本公积"}],"ans":[1],"exp":"该类金融资产处置时，累计计入其他综合收益的金额转入留存收益（盈余公积、未分配利润），不转入当期损益。"},{"no":6,"q":"金融资产预期信用损失法中，预期信用损失的计量依据不包括（　　）。","opts":[{"t":"过去事项"},{"t":"当前状况"},{"t":"未来经济预测"},{"t":"未来可能发生的违约事件"}],"ans":[3],"exp":"预期信用损失以过去事项、当前状况及未来经济状况的预测为基础进行概率加权估计，不以未来是否实际发生违约事件为依据。"},{"no":7,"q":"企业采用出包方式建造固定资产时，支付给建造承包商的工程价款应计入的科目是（　　）。","opts":[{"t":"在建工程"},{"t":"预付账款"},{"t":"固定资产"},{"t":"工程物资"}],"ans":[0],"exp":"出包工程按合同规定支付给承包商的工程款计入“在建工程”。"},{"no":8,"q":"某固定资产原值 500 万元，预计净残值率 5%，预计使用年限 10 年，采用年限平均法计提折旧，则月折旧额为（　　）万元。","opts":[{"t":"4.75"},{"t":"4.5"},{"t":"3.96"},{"t":"4.95"}],"ans":[2],"exp":"年折旧额 = 500 ×（1 − 5%）÷ 10 = 47.5（万元），月折旧额 = 47.5 ÷ 12 ≈ 3.96（万元）。"},{"no":9,"q":"无形资产摊销的会计处理中，借方科目通常是（　　）。","opts":[{"t":"累计摊销"},{"t":"无形资产"},{"t":"管理费用或其他相关费用科目"},{"t":"资产减值损失"}],"ans":[2],"exp":"摊销时借记“管理费用”“制造费用”“其他业务成本”等，贷记“累计摊销”。"},{"no":10,"q":"企业为取得土地使用权支付的契税应计入（　　）。","opts":[{"t":"固定资产"},{"t":"无形资产"},{"t":"长期待摊费用"},{"t":"递延收益"}],"ans":[1],"exp":"土地使用权作为无形资产核算，取得时支付的契税等税费计入无形资产成本。"},{"no":11,"q":"企业为职工缴纳的五险一金，应计入（　　）。","opts":[{"t":"管理费用"},{"t":"应付职工薪酬"},{"t":"其他应付款"},{"t":"应交税费"}],"ans":[1],"exp":"五险一金属于职工薪酬，通过“应付职工薪酬——社会保险费/住房公积金”核算，再按受益对象计入成本费用。"},{"no":12,"q":"下列税费中，不计入“应交税费”科目核算的是（　　）。","opts":[{"t":"增值税"},{"t":"印花税"},{"t":"城建税"},{"t":"消费税"}],"ans":[1],"exp":"印花税于购买印花税票或汇缴时直接计入“税金及附加”，不通过“应交税费”核算。"},{"no":13,"q":"企业接受现金资产投资，超出注册资本份额部分计入（　　）。","opts":[{"t":"实收资本"},{"t":"资本公积"},{"t":"营业外收入"},{"t":"其他综合收益"}],"ans":[1],"exp":"超出注册资本（或股本）份额的部分计入“资本公积——资本溢价（股本溢价）”。"},{"no":14,"q":"下列各项，不会引起所有者权益总额变动的是（　　）。","opts":[{"t":"宣告分配现金股利"},{"t":"盈余公积转增资本"},{"t":"接受股东投资"},{"t":"回购本公司股票"}],"ans":[1],"exp":"盈余公积转增资本是所有者权益内部项目之间的增减，总额不变；其余三项均影响所有者权益总额。"},{"no":15,"q":"企业实现净利润，最终结转到（　　）科目。","opts":[{"t":"实收资本"},{"t":"利润分配——未分配利润"},{"t":"资本公积"},{"t":"盈余公积"}],"ans":[1],"exp":"年度终了，将“本年利润”余额转入“利润分配——未分配利润”。"}],"multi":[{"no":1,"q":"下列固定资产不计提折旧的有（　　）。","opts":[{"t":"非生产用固定资产"},{"t":"融资租入的固定资产"},{"t":"已提足折旧仍继续使用的固定资产"},{"t":"投资者投入的固定资产"},{"t":"单独计价入账的土地"}],"ans":[2,4],"exp":"已提足折旧仍继续使用的固定资产和单独计价入账的土地不计提折旧；融资租入固定资产由承租人计提折旧。"},{"no":2,"q":"下列项目中，应计入材料采购成本的有（　　）。","opts":[{"t":"进口关税"},{"t":"运输途中的合理损耗"},{"t":"一般纳税人购入材料支付的增值税"},{"t":"制造费用"},{"t":"购买价款"}],"ans":[0,1,4],"exp":"可抵扣的增值税进项税额不计入成本；制造费用属于加工成本，不属于采购成本。"},{"no":3,"q":"企业吸收投资者出资时，下列会计科目的余额可能发生变化的有（　　）。","opts":[{"t":"资本公积"},{"t":"股本"},{"t":"实收资本"},{"t":"盈余公积"},{"t":"未分配利润"}],"ans":[0,1,2],"exp":"借记银行存款等，贷记实收资本（股本）和资本公积——资本溢价（股本溢价）。"},{"no":4,"q":"金融资产的分类标准是（　　）。","opts":[{"t":"企业管理层的意图"},{"t":"企业管理金融资产的业务模式"},{"t":"企业管理层的指定"},{"t":"金融资产的合同现金流量特征"},{"t":"董事会的规定"}],"ans":[1,3],"exp":"企业应当根据管理金融资产的业务模式和金融资产的合同现金流量特征对金融资产进行分类。"},{"no":5,"q":"下列固定资产折旧方法中，不属于加速折旧方法的有（　　）。","opts":[{"t":"直线法"},{"t":"工作量法"},{"t":"双倍余额递减法"},{"t":"年数总和法"},{"t":"年限平均法"}],"ans":[0,1,4],"exp":"双倍余额递减法和年数总和法属于加速折旧法；直线法（年限平均法）、工作量法属于一般折旧方法。"}],"judge":[{"no":1,"q":"银行存款余额调节表可以作为企业调整银行存款日记账账面余额的原始凭证。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"银行存款余额调节表只用于核对账目，不能作为调整账面记录的原始凭证；未达账项待结算凭证到达后再入账。"},{"no":2,"q":"预收账款的期末借方余额，应在资产负债表中“应收账款”项目列示。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":"“预收账款”明细科目借方余额具有应收性质，在“应收账款”项目列示（反之贷方余额在“预收款项”项目列示）。"},{"no":3,"q":"已计提跌价准备的存货，在结转销售成本时，应同时结转已计提的存货跌价准备，冲减当期的资产减值损失。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"应结转已计提的存货跌价准备，冲减当期营业成本（主营业务成本/其他业务成本），而不是冲减资产减值损失。"},{"no":4,"q":"房地产开发企业开发的用于对外出售的商品房，属于企业的存货。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":"属于开发产品，作为存货核算。"},{"no":5,"q":"以公允价值计量且其变动计入当期损益的金融资产，后续计量按公允价值，公允价值变动计入其他综合收益。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"公允价值变动计入“公允价值变动损益”。"},{"no":6,"q":"企业购入债券作为其他债权投资，支付的价款中包含的已到付息期但尚未领取的利息，应计入初始入账成本。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"应单独确认为应收利息（应收项目），不计入初始成本。"},{"no":7,"q":"固定资产报废时，应将其账面价值转入“固定资产清理”科目，清理净损益计入资产处置损益。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"报废、毁损的净损失计入营业外支出（自然灾害等非常损失）；出售、转让的净损益才计入资产处置损益。"},{"no":8,"q":"固定资产减值损失一经确认，在以后会计期间不得转回。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""},{"no":9,"q":"企业自创的商誉，应作为无形资产入账核算。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[1],"exp":"自创商誉不确认入账。"},{"no":10,"q":"使用寿命不确定的无形资产，不需要进行摊销，但至少应于每年年末进行减值测试。（　　）","opts":[{"t":"正确"},{"t":"错误"}],"ans":[0],"exp":""}],"short":[{"no":1,"q":"简述负债的特征及其确认条件？","ansLines":["负债的特征：①负债是由企业过去的交易或事项形成的；②负债是企业承担的现时义务；③履行该义务预期会导致经济利益流出企业。","负债的确认条件：①符合负债的定义；②与该义务有关的经济利益很可能流出企业；③未来流出的经济利益的金额能够可靠地计量。"]},{"no":2,"q":"收入确认和计量的五步法模型？","ansLines":["①第一步：识别与客户订立的合同；②第二步：识别合同中的单项履约义务；③第三步：确定交易价格；④第四步：将交易价格分摊至各单项履约义务；⑤第五步：履行各单项履约义务时（或过程中）确认收入。"]}],"comp":[{"no":1,"title":"附商业折扣的两项履约义务","material":["资料：甲公司为增值税一般纳税人，适用税率 13%。2026 年 4 月 15 日与客户签订合同同时销售 M、N 两种商品，M 商品单独售价 100 000 元，N 商品单独售价 50 000 元，给予客户 10% 的商业折扣。合同约定 M 商品于 4 月 15 日交付，N 商品于 5 月 5 日交付，只有两种商品全部交付后甲公司才有权收取合同对价。"],"require":["要求：（1）M、N 商品应于哪天确认收入；（2）计算 M、N 商品分别应确认的收入金额；（3）编制交付 M 商品时的会计分录；（4）编制交付 N 商品时的会计分录。"],"ansLines":["（1）M 商品于 2026 年 4 月 15 日（交付、控制权转移时）确认收入；N 商品于 2026 年 5 月 5 日确认收入。","（2）交易价格 =（100 000 + 50 000）×（1 − 10%）= 135 000（元）","M 商品 = 135 000 × 100 000 ÷ 150 000 = 90 000 元","N 商品 = 135 000 × 50 000 ÷ 150 000 = 45 000 元","（3）交付 M 商品时（收款权取决于 N 商品交付，形成合同资产）","借：合同资产　101 700","贷：主营业务收入　90 000","应交税费——应交增值税（销项税额）　11 700","（4）交付 N 商品时","借：应收账款　152 550","贷：合同资产　101 700","主营业务收入　45 000","应交税费——应交增值税（销项税额）　5 850"]},{"no":2,"title":"交易性金融资产的取得、股利与后续计量","material":["资料：2026 年 5 月 7 日，甲公司支付 101 500 元（含交易费用 500 元和已宣告但尚未发放的现金股利 1 000 元），购入乙公司股票，占乙公司表决权股份的 1%，划分为以公允价值计量且其变动计入当期损益的金融资产。5 月 16 日收到现金股利 1 000 元。12 月 31 日该股票市价为 110 000 元。"],"require":["要求：（1）编制购入股票时的会计分录；（2）编制收到现金股利时的会计分录；（3）编制确认股票价格变动时的会计分录。"],"ansLines":["（1）购入时（成本 = 101 500 − 500 − 1 000 = 100 000 元）","借：交易性金融资产——成本　100 000","应收股利　1 000","投资收益　500","贷：银行存款　101 500","（2）收到现金股利","借：银行存款　1 000","贷：应收股利　1 000","（3）期末公允价值变动（110 000 − 100 000 = 10 000 元）","借：交易性金融资产——公允价值变动　10 000","贷：公允价值变动损益　10 000"]},{"no":3,"title":"购入设备与内部研发支出","material":["资料：甲公司 2026 年 1 月 15 日购入一台不需安装的设备，价款 100 000 元，增值税 13 000 元，全部款项通过银行划转。当年组织研究人员进行一项技术发明，研发过程中发生材料费 120 000 元、应付研发人员薪酬 90 000 元、支付房租 5 000 元。按准则规定应资本化的部分为 178 000 元，其余费用化，当年该技术尚未达到预定用途。"],"require":["要求：（1）编制购入设备的会计分录；（2）编制研发支出发生时的会计分录；（3）编制期末结转费用化支出的会计分录。"],"ansLines":["（1）购入设备","借：固定资产　100 000","应交税费——应交增值税（进项税额）　13 000","贷：银行存款　113 000","（2）发生研发支出（费用化 = 215 000 − 178 000 = 37 000 元）","借：研发支出——费用化支出　37 000","研发支出——资本化支出　178 000","贷：原材料　120 000","应付职工薪酬　90 000","银行存款　5 000","（3）结转费用化支出","借：管理费用　37 000","贷：研发支出——费用化支出　37 000"]},{"no":4,"title":"双倍余额递减法计提折旧","material":["资料：甲公司购入一项固定资产，入账价值 800 万元，预计可使用 5 年，预计净残值 20 万元，采用双倍余额递减法计提折旧。"],"require":["要求：计算第 1—5 年该项固定资产的折旧额。"],"ansLines":["年折旧率 = 2 ÷ 5 × 100% = 40%。","第 1 年：800 × 40% = 320 万元","第 2 年：（800 − 320）× 40% = 192 万元","第 3 年：（800 − 320 − 192）× 40% = 288 × 40% = 115.2 万元","第 4、5 年改为直线法：（账面净值 172.8 − 净残值 20）÷ 2 = 152.8 ÷ 2 = 76.4 万元","第 4 年、第 5 年各计提 76.4 万元。","五年折旧合计 = 320 + 192 + 115.2 + 76.4 + 76.4 = 780 万元（= 800 − 20）。"]},{"no":5,"title":"一揽子购买、非货币性福利、材料减值、工作量法与售后回购","material":["资料一：甲公司一揽子购买某商场的电脑、打印机和办公桌，共支付银行存款 12 000 元，三项资产单独售价分别为 7 500 元、5 000 元和 2 500 元。","资料二：甲公司为增值税一般纳税人，销售 P 产品适用税率 13%，将自产 P 产品作为福利发给 100 名行政管理人员，每人一件，每件不含税售价 500 元，成本 400 元。","资料三：甲公司月末结存 Q 材料计划成本 50 000 元，成本差异率 −1%，该材料市场价格 49 000 元。","资料四：甲公司 2025 年 12 月 31 日购买一台设备专门用于行政管理，原值 300 000 元，预计可使用 60 000 小时，预计净残值为 0，采用工作量法，2026 年 1 月实际使用 200 小时。","资料五：甲公司向丁公司销售一台设备，销售价格 1 000 万元，双方约定丁公司在 5 年后有权要求甲公司以 800 万元的价格回购该设备。甲公司预计该设备在回购时的市场价值将远低于 800 万元。"],"require":["要求：（1）计算三项资产各自应分摊的价款；（2）计算应确认的非货币性福利金额；（3）计算该批材料实际成本并说明是否发生减值；（4）计算设备 2026 年 1 月折旧额并说明计入哪个成本费用类账户；（5）分析甲公司对该交易应如何处理。"],"ansLines":["（1）单独售价合计 = 7 500 + 5 000 + 2 500 = 15 000 元","电脑 = 12 000 × 7 500 ÷ 15 000 = 6 000 元","打印机 = 12 000 × 5 000 ÷ 15 000 = 4 000 元","办公桌 = 12 000 × 2 500 ÷ 15 000 = 2 000 元","（2）非货币性福利 = 100 × 500 ×（1 + 13%）= 56 500 元","借：管理费用　56 500","贷：应付职工薪酬——非货币性福利　56 500","发放时：借：应付职工薪酬——非货币性福利　56 500","贷：主营业务收入　50 000","应交税费——应交增值税（销项税额）　6 500","同时：借：主营业务成本　40 000","贷：库存商品　40 000","（3）实际成本 = 50 000 ×（1 − 1%）= 49 500 元。该材料市场价格（可变现净值）49 000 元低于实际成本，发生减值 500 元，应计提存货跌价准备。","（4）单位小时折旧额 = 300 000 ÷ 60 000 = 5（元/小时）；2026 年 1 月折旧额 = 200 × 5 = 1 000 元，计入“管理费用”。","（5）该交易属于售后回购：回购价格（800 万元）低于原售价（1 000 万元），且甲公司预计回购时设备市价远低于回购价，丁公司存在要求回购的重大经济动因，客户并未取得该设备的控制权。按收入准则规定，回购价格低于原售价的，应当视为租赁交易（按租赁准则处理）：甲公司不确认销售收入，将收到的 1 000 万元作为与租赁相关的负债（预收租金/其他应付款）处理，在 5 年期间按租赁准则确认租金收入；该设备仍作为甲公司自有固定资产核算并计提折旧，回购时冲减相应负债。"]}]}};
+</script>
+<script>
+/* ===================== 基础常量 ===================== */
+var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+var TYPE_NAME = { single: '单选题', multi: '多选题', judge: '判断题', short: '简答题', comp: '综合业务题' };
+var SHORT_NAME = { single: '单选', multi: '多选', judge: '判断', short: '简答', comp: '综合' };
+var SECTION_ORDER = ['single', 'multi', 'judge', 'short', 'comp'];
+var OBJECTIVE = { single: true, multi: true, judge: true };
+var SUBJECTIVE = { short: true, comp: true };
+
+var state = null;
+var modalAction = null;
+var lastSig = '';
+
+function $(id) { return document.getElementById(id); }
+function filled(n, v) { var a = []; for (var i = 0; i < n; i++) a.push(v); return a; }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+/* 把金额里的数字分组空格换成不换行空格，手机窄屏下 "2 760 000" 不会从中间断开 */
+function nowrapNumbers(s) {
+  return String(s).replace(/(\d) (?=\d)/g, '$1\u00a0');
+}
+function scrollTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+
+/* ===================== 状态：每套完全独立 ===================== */
+function seqOrder(n) {
+  var a = [];
+  for (var i = 0; i < n; i++) a.push(i);
+  return a;
+}
+function shuffleArr(a) {
+  var arr = a.slice();
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+/* 生成新的乱序题目顺序；尽量保证与上一次不同（2 题及以上一定不同） */
+function shuffledOrder(n, avoidOrder) {
+  var base = seqOrder(n);
+  if (n < 2) return base;
+  var oldKey = (Array.isArray(avoidOrder) && avoidOrder.length === n) ? avoidOrder.join(',') : '';
+  var out = base;
+  for (var tries = 0; tries < 20; tries++) {
+    out = shuffleArr(base);
+    if (out.join(',') !== oldKey) return out;
+  }
+  /* 极端情况下随机结果始终相同：轮换一位，保证与旧顺序不同 */
+  out = base.slice();
+  out.push(out.shift());
+  if (out.join(',') === oldKey) out.reverse();
+  return out;
+}
+function orderIsValid(order, n) {
+  if (!Array.isArray(order) || order.length !== n) return false;
+  var seen = filled(n, false);
+  for (var i = 0; i < n; i++) {
+    var v = order[i];
+    if (typeof v !== 'number' || v < 0 || v >= n || Math.floor(v) !== v || seen[v]) return false;
+    seen[v] = true;
+  }
+  return true;
+}
+function ensureOrder(reg, n) {
+  if (!reg) return;
+  if (!orderIsValid(reg.order, n)) reg.order = seqOrder(n);
+}
+function makeObjective(n, order) {
+  return { idx: 0, ans: filled(n, null), order: order ? order.slice() : seqOrder(n) };
+}
+function makeSubjective(n, order) {
+  var items = [];
+  for (var i = 0; i < n; i++) items.push({ revealed: false, status: null });
+  return { idx: 0, items: items, order: order ? order.slice() : seqOrder(n) };
+}
+/* oldSet 传入时表示“重做/重置”：每节都生成与旧顺序不同的新乱序 */
+function makeSetState(sk, oldSet) {
+  var d = BANK[sk];
+  function nextOrder(view) {
+    var old = oldSet && oldSet[view] ? oldSet[view].order : null;
+    return oldSet ? shuffledOrder(d[view].length, old) : seqOrder(d[view].length);
+  }
+  return {
+    single: makeObjective(d.single.length, nextOrder('single')),
+    multi: makeObjective(d.multi.length, nextOrder('multi')),
+    judge: makeObjective(d.judge.length, nextOrder('judge')),
+    short: makeSubjective(d.short.length, nextOrder('short')),
+    comp: makeSubjective(d.comp.length, nextOrder('comp')),
+    wrong: []
+  };
+}
+function defaultState() {
+  var sets = {}, views = {};
+  SET_ORDER.forEach(function (sk) { sets[sk] = makeSetState(sk); views[sk] = 'single'; });
+  return { v: 1, ui: { set: SET_ORDER[0], view: 'single', views: views }, sets: sets };
+}
+function validObjective(reg, n) {
+  if (!reg || !Array.isArray(reg.ans) || reg.ans.length !== n) return false;
+  if (typeof reg.idx !== 'number' || reg.idx < 0 || reg.idx >= n) return false;
+  for (var i = 0; i < n; i++) {
+    var a = reg.ans[i];
+    if (a === null) continue;
+    if (typeof a !== 'object' || !Array.isArray(a.picked) || typeof a.done !== 'boolean') return false;
+  }
+  return true;
+}
+function validSubjective(reg, n) {
+  if (!reg || !Array.isArray(reg.items) || reg.items.length !== n) return false;
+  if (typeof reg.idx !== 'number' || reg.idx < 0 || reg.idx >= n) return false;
+  for (var i = 0; i < n; i++) {
+    var it = reg.items[i];
+    if (!it || typeof it !== 'object') return false;
+  }
+  return true;
+}
+function validSet(obj, sk) {
+  if (!obj || typeof obj !== 'object') return false;
+  var d = BANK[sk];
+  return validObjective(obj.single, d.single.length) &&
+    validObjective(obj.multi, d.multi.length) &&
+    validObjective(obj.judge, d.judge.length) &&
+    validSubjective(obj.short, d.short.length) &&
+    validSubjective(obj.comp, d.comp.length) &&
+    Array.isArray(obj.wrong);
+}
+function loadState() {
+  var raw = null;
+  try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
+  if (!raw) return defaultState();
+  try {
+    var saved = JSON.parse(raw);
+    if (!saved || saved.v !== 1 || !saved.sets || !saved.ui) return defaultState();
+    var st = defaultState();
+    SET_ORDER.forEach(function (sk) {
+      if (validSet(saved.sets[sk], sk)) {
+        st.sets[sk] = saved.sets[sk];
+        st.sets[sk].wrong = saved.sets[sk].wrong.filter(function (w) {
+          /* 已在错题本答对、但移除动画还没结束就刷新/关闭的条目，不保留 */
+          return w && typeof w.uid === 'string' && OBJECTIVE[w.type] &&
+            typeof w.qi === 'number' && w.qi >= 0 && w.qi < BANK[sk][w.type].length &&
+            Array.isArray(w.picked) && !w.correct;
+        });
+        st.sets[sk].short.items.forEach(function (it) { it.revealed = !!it.revealed; it.status = (it.status === 'ok' || it.status === 'review') ? it.status : null; });
+        st.sets[sk].comp.items.forEach(function (it) { it.revealed = !!it.revealed; it.status = (it.status === 'ok' || it.status === 'review') ? it.status : null; });
+        /* 兼容旧版本存档（没有 order 字段时按原顺序显示） */
+        SECTION_ORDER.forEach(function (v) { ensureOrder(st.sets[sk][v], BANK[sk][v].length); });
+      }
+    });
+    if (SET_ORDER.indexOf(saved.ui.set) >= 0) st.ui.set = saved.ui.set;
+    if (saved.ui.view === 'wrong' || SECTION_ORDER.indexOf(saved.ui.view) >= 0) st.ui.view = saved.ui.view;
+    if (saved.ui.views && typeof saved.ui.views === 'object') {
+      SET_ORDER.forEach(function (sk) {
+        if (SECTION_ORDER.indexOf(saved.ui.views[sk]) >= 0) st.ui.views[sk] = saved.ui.views[sk];
+      });
+    }
+    if (st.ui.view !== 'wrong' && SECTION_ORDER.indexOf(st.ui.view) < 0) st.ui.view = st.ui.views[st.ui.set] || 'single';
+    return st;
+  } catch (e) {
+    return defaultState();
+  }
+}
+function saveState() {
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ===================== 统计与错题 ===================== */
+function findWrong(sk, uid) {
+  var ws = state.sets[sk].wrong;
+  for (var i = 0; i < ws.length; i++) if (ws[i].uid === uid) return ws[i];
+  return null;
+}
+function addWrong(sk, type, qi) {
+  var uid = 'o:' + type + ':' + qi;
+  if (findWrong(sk, uid)) return;
+  state.sets[sk].wrong.push({ uid: uid, type: type, qi: qi, picked: [], done: false, correct: false });
+}
+function getWrongList(sk) {
+  var out = [], s = state.sets[sk];
+  s.wrong.forEach(function (w) { out.push({ kind: 'obj', uid: w.uid, type: w.type, qi: w.qi, w: w }); });
+  ['short', 'comp'].forEach(function (t) {
+    s[t].items.forEach(function (it, i) {
+      if (it.status === 'review') out.push({ kind: 'sub', uid: 'r:' + t + ':' + i, type: t, qi: i });
+    });
+  });
+  return out;
+}
+function sectionStats(sk, view) {
+  var d = BANK[sk][view], reg = state.sets[sk][view];
+  if (OBJECTIVE[view]) {
+    var done = 0, correct = 0;
+    reg.ans.forEach(function (a) { if (a && a.done) { done++; if (a.correct) correct++; } });
+    return { total: d.length, done: done, correct: correct };
+  }
+  var seen = 0, mastered = 0, review = 0;
+  reg.items.forEach(function (it) {
+    if (it.revealed) seen++;
+    if (it.status === 'ok') mastered++;
+    if (it.status === 'review') review++;
+  });
+  return { total: d.length, done: seen, mastered: mastered, review: review };
+}
+function setStats(sk) {
+  var done = 0, total = 0, correct = 0;
+  SECTION_ORDER.forEach(function (v) {
+    var s = sectionStats(sk, v);
+    done += s.done; total += s.total;
+    if (OBJECTIVE[v]) correct += s.correct;
+  });
+  return { done: done, total: total, correct: correct, passed: total ? Math.round(done / total * 100) : 0, wrong: getWrongList(sk).length };
+}
+function nextSection(view) {
+  var i = SECTION_ORDER.indexOf(view);
+  return (i >= 0 && i < SECTION_ORDER.length - 1) ? SECTION_ORDER[i + 1] : null;
+}
+function checkAnswer(q, picked) {
+  var p = picked.slice().sort(function (a, b) { return a - b; });
+  var c = q.ans.slice().sort(function (a, b) { return a - b; });
+  if (p.length !== c.length) return false;
+  for (var i = 0; i < p.length; i++) if (p[i] !== c[i]) return false;
+  return true;
+}
+function answerLabel(q, type) {
+  if (type === 'judge') {
+    var k = q.ans[0];
+    return LETTERS[k] + '（' + q.opts[k].t + '）';
+  }
+  return q.ans.map(function (i) { return LETTERS[i]; }).join('、');
+}
+
+/* ===================== 顶部栏 ===================== */
+function renderTabs() {
+  var sk = state.ui.set;
+  var setEl = $('setTabs');
+  if (SET_ORDER.length > 1) {
+    setEl.style.display = '';
+    setEl.className = 'set-tabs';
+    setEl.innerHTML = SET_ORDER.map(function (k) {
+      var st = setStats(k);
+      return '<button type="button" class="set-tab' + (k === sk ? ' active' : '') + '" data-set="' + k + '" onclick="switchSet(\'' + k + '\')">' +
+        '<span class="set-name">' + esc(BANK[k].name) + '</span>' +
+        '<span class="set-meta">已学 ' + st.done + ' / ' + st.total + '</span></button>';
+    }).join('');
+  } else {
+    setEl.style.display = 'none';
+    setEl.innerHTML = '';
+  }
+
+  var html = '';
+  SECTION_ORDER.forEach(function (v) {
+    var s = sectionStats(sk, v);
+    html += '<button type="button" class="tab' + (state.ui.view === v ? ' active' : '') + '" onclick="setView(\'' + v + '\')">' +
+      '<span class="tab-name">' + SHORT_NAME[v] + '</span><span class="tab-sub">' + s.done + '/' + s.total + '</span></button>';
+  });
+  var wrongN = getWrongList(sk).length;
+  html += '<button type="button" class="tab' + (state.ui.view === 'wrong' ? ' active' : '') + '" onclick="setView(\'wrong\')">' +
+    '<span class="tab-name">错题</span><span class="tab-sub' + (wrongN ? ' has' : '') + '">' + wrongN + '</span></button>';
+  $('tabs').innerHTML = html;
+
+  $('overallFill').style.width = setStats(sk).passed + '%';
+}
+
+function sectionHeadHtml(sk, view) {
+  var d = BANK[sk], sub = '', title;
+  if (view === 'wrong') {
+    title = d.name + ' · 错题本';
+    sub = '共 ' + getWrongList(sk).length + ' 题 · 客观错题重新答对即可移出；主观“待复习”标记为已掌握后移出';
+  } else if (OBJECTIVE[view]) {
+    var s = sectionStats(sk, view);
+    title = d.name + ' · ' + TYPE_NAME[view];
+    sub = '共 ' + s.total + ' 题 · 已答 ' + s.done + ' 题 · 答对 ' + s.correct + ' 题';
+  } else {
+    var s2 = sectionStats(sk, view);
+    title = d.name + ' · ' + TYPE_NAME[view];
+    sub = '共 ' + s2.total + ' 题 · 已看 ' + s2.done + ' 题 · 已掌握 ' + s2.mastered + ' 题' + (s2.review ? ' · 待复习 ' + s2.review + ' 题' : '');
+  }
+  return '<div class="section-head"><div class="head-left">' +
+    '<h2><span class="diamond"></span>' + esc(title) + '</h2>' +
+    '<div class="head-sub">' + esc(sub) + '</div></div>' +
+    '<button type="button" class="mini-btn" onclick="askResetSet()">↺ 重置本套</button></div>';
+}
+
+/* ===================== 选项与解析 ===================== */
+function optsHtml(q, item, handlerFn) {
+  var done = !!(item && item.done);
+  var picked = item && item.picked ? item.picked : [];
+  return q.opts.map(function (o, i) {
+    var cls = 'opt', mark = '';
+    if (done) {
+      if (q.ans.indexOf(i) >= 0) { cls += ' correct'; mark = '<span class="mark">✓</span>'; }
+      else if (picked.indexOf(i) >= 0) { cls += ' wrong'; mark = '<span class="mark">✕</span>'; }
+      else { cls += ' muted'; }
+    } else if (picked.indexOf(i) >= 0) {
+      cls += ' picked';
+    }
+    return '<button type="button" class="' + cls + '"' + (done ? ' disabled' : '') + ' onclick="' + handlerFn(i) + '">' +
+      '<span class="letter">' + LETTERS[i] + '</span>' +
+      '<span class="otext">' + esc(o.t) + '</span>' + mark + '</button>';
+  }).join('');
+}
+function explainHtml(exp) {
+  if (!exp) return '';
+  return '<div class="explain"><div class="explain-title">💡 解析</div><div>' + esc(exp) + '</div></div>';
+}
+function feedbackHtml(q, type, item) {
+  if (!item || !item.done) return '';
+  if (item.correct) return '<div class="fb ok">✔ 回答正确</div>' + explainHtml(q.exp);
+  return '<div class="fb bad">✘ 回答错误，正确答案：<b>' + esc(answerLabel(q, type)) + '</b></div>' + explainHtml(q.exp);
+}
+
+/* ===================== 客观题视图 ===================== */
+function completionHtml(sk, view) {
+  var s = sectionStats(sk, view);
+  if (s.done < s.total || s.total === 0) return '';
+  var wrongTotal = getWrongList(sk).length;
+  var emoji, title, detail;
+  if (OBJECTIVE[view]) {
+    var wrongAns = s.total - s.correct;
+    var acc = Math.round(s.correct / s.total * 100);
+    emoji = wrongAns === 0 ? '🏆' : '🎉';
+    title = wrongAns === 0 ? '太棒了，本节全部答对！' : '本节已全部完成！';
+    detail = '共 ' + s.total + ' 题，答对 ' + s.correct + ' 题，正确率 ' + acc + '%。' +
+      (wrongAns > 0 ? '答错的题目已自动记入本套错题本，重做答对后可移出。' : '');
+  } else {
+    emoji = '📚';
+    title = TYPE_NAME[view] + '已全部看完！';
+    detail = '已掌握 ' + s.mastered + ' 题' + (s.review ? '，待复习 ' + s.review + ' 题（已记入错题本）' : '');
+    var un = s.total - s.mastered - s.review;
+    if (un > 0) detail += '，还有 ' + un + ' 题未自评';
+    detail += '。';
+  }
+  var next = nextSection(view);
+  var btns = '';
+  if (next) btns += '<button type="button" class="btn primary" onclick="setView(\'' + next + '\')">进入下一节：' + TYPE_NAME[next] + ' →</button>';
+  if (wrongTotal > 0) btns += '<button type="button" class="btn' + (next ? '' : ' primary') + '" onclick="setView(\'wrong\')">查看错题本（' + wrongTotal + '）</button>';
+  if (!next && wrongTotal === 0) btns += '<button type="button" class="btn primary" onclick="setView(\'single\')">返回本套单选题</button>';
+  return '<div class="done-banner"><div class="done-top"><div class="done-emoji">' + emoji + '</div>' +
+    '<div class="done-text"><b>' + title + '</b><span>' + detail + '</span></div></div>' +
+    '<div class="done-actions">' + btns + '</div></div>';
+}
+
+function objectiveViewHtml(sk, view) {
+  var st = state.sets[sk], list = BANK[sk][view], reg = st[view];
+  if (reg.idx < 0 || reg.idx >= list.length) reg.idx = 0;
+  var pos = reg.idx;                    // 当前显示位置（乱序后的第几题）
+  var qi = reg.order[pos];              // 对应的题库原始编号，作答记录仍按题库编号保存
+  var q = list[qi], item = reg.ans[qi];
+  var done = !!(item && item.done);
+  var isMulti = view === 'multi';
+  var status = '';
+  if (done) status = item.correct ? '<span class="status ok">已答对</span>' : '<span class="status bad">已答错</span>';
+
+  var opts = optsHtml(q, item, function (i) { return "choose('" + sk + "','" + view + "'," + qi + "," + i + ")"; });
+  var submitBtn = '';
+  if (isMulti && !done) {
+    submitBtn = '<button type="button" class="btn primary" onclick="submitMulti(\'' + sk + '\',' + qi + ')"' + (item && item.picked.length ? '' : ' disabled') + '>提交答案</button>';
+  }
+  var nextCls = (done && pos < list.length - 1) ? 'btn primary' : 'btn';
+  var html = sectionHeadHtml(sk, view);
+  html += '<div class="card">';
+  html += '<div class="qhead"><span class="badge">第 ' + (pos + 1) + ' / ' + list.length + ' 题</span>' +
+    '<span class="type">' + TYPE_NAME[view] + '</span>' + status + '</div>';
+  html += '<div class="qtext">' + esc(q.q) + '</div>';
+  html += '<div class="opts">' + opts + '</div>';
+  html += feedbackHtml(q, view, item);
+  html += '<div class="nav">' +
+    '<button type="button" class="btn" onclick="go(-1)"' + (pos === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+    '<button type="button" class="' + nextCls + '" onclick="go(1)"' + (pos === list.length - 1 ? ' disabled' : '') + '>下一题 →</button>' +
+    submitBtn +
+    '<button type="button" class="btn warn restart" onclick="askResetSection()">重做本节</button>' +
+    '</div>';
+  html += '</div>';
+  html += completionHtml(sk, view);
+  return html;
+}
+
+/* ===================== 主观题视图（简答 / 综合） ===================== */
+function shortAnswerHtml(q) {
+  return q.ansLines.map(function (l) { return '<p class="ans-para">' + esc(nowrapNumbers(l)) + '</p>'; }).join('');
+}
+function compLineClasses(lines) {
+  var out = [], mode = null;
+  for (var i = 0; i < lines.length; i++) {
+    var line = String(lines[i]).replace(/\s+$/, '');
+    if (!line) { out.push({ cls: 'ans-line gap', text: '' }); mode = null; continue; }
+    var cls = 'ans-line';
+    var isSub = /^（[0-9０-９一二三四五六七八九十]+）/.test(line);
+    var hasDebit = line.indexOf('借：') >= 0, hasCredit = line.indexOf('贷：') >= 0;
+    if (isSub) { cls += ' sub'; mode = null; }
+    else if (hasDebit) { cls += ' debit'; mode = 'debit'; }
+    else if (hasCredit) { cls += ' credit'; mode = 'credit'; }
+    else if (mode && /^[^：=]+[\u3000]\s*\S/.test(line) && /\d/.test(line)) {
+      cls += mode === 'credit' ? ' cont-credit' : ' cont-debit';
+    } else {
+      mode = null;
+    }
+    out.push({ cls: cls, text: line });
+  }
+  return out;
+}
+function compAnswerHtml(lines) {
+  return compLineClasses(lines).map(function (o) {
+    return '<div class="' + o.cls + '">' + esc(nowrapNumbers(o.text)) + '</div>';
+  }).join('');
+}
+function caseBlocksHtml(q) {
+  var mat = q.material.map(function (l) { return l.replace(/^资料：/, ''); });
+  var req = q.require.map(function (l) { return l.replace(/^要求：/, ''); });
+  var html = '<div class="case-box"><div class="case-label">资料</div>' +
+    mat.map(function (l) { return '<p class="case-p">' + esc(l) + '</p>'; }).join('') + '</div>';
+  html += '<div class="case-box case-req"><div class="case-label">要求</div>' +
+    req.map(function (l) { return '<p class="case-p">' + esc(l) + '</p>'; }).join('') + '</div>';
+  return html;
+}
+function subjectiveViewHtml(sk, view) {
+  var d = BANK[sk][view], reg = state.sets[sk][view];
+  if (reg.idx < 0 || reg.idx >= d.length) reg.idx = 0;
+  var pos = reg.idx;                    // 当前显示位置（乱序后的第几题）
+  var qi = reg.order[pos];              // 题库原始编号
+  var q = d[qi], item = reg.items[qi];
+  var revealed = !!item.revealed, status = item.status;
+  var statusHtml = '';
+  if (status === 'ok') statusHtml = '<span class="status ok">已掌握</span>';
+  else if (status === 'review') statusHtml = '<span class="status rev">待复习</span>';
+  else if (revealed) statusHtml = '<span class="status seen">已看答案</span>';
+
+  var html = sectionHeadHtml(sk, view);
+  html += '<div class="card">';
+  html += '<div class="qhead"><span class="badge">第 ' + (pos + 1) + ' / ' + d.length + ' 题</span>' +
+    '<span class="type">' + TYPE_NAME[view] + '</span>' + statusHtml + '</div>';
+  if (view === 'short') {
+    html += '<div class="qtext">' + esc(q.q) + '</div>';
+  } else {
+    html += '<div class="qtitle">' + esc(q.title) + '</div>';
+    html += caseBlocksHtml(q);
+  }
+  if (!revealed) {
+    html += '<div class="reveal-wrap"><button type="button" class="btn primary reveal-btn" onclick="revealSub(\'' + sk + '\',\'' + view + '\',' + qi + ')">👁 ' +
+      (view === 'short' ? '查看参考答案' : '查看参考答案与分录') + '</button></div>';
+  } else {
+    html += '<div class="ans-box"><div class="ans-label">📖 参考答案</div>';
+    html += view === 'short' ? shortAnswerHtml(q) : compAnswerHtml(q.ansLines);
+    html += '</div>';
+    html += '<div class="self-row"><span class="self-label">看完后自评：</span>' +
+      '<button type="button" class="btn self ' + (status === 'ok' ? 'active-ok' : 'ghost-ok') + '" onclick="setSelf(\'' + sk + '\',\'' + view + '\',' + qi + ',\'ok\')">✅ 已掌握</button>' +
+      '<button type="button" class="btn self ' + (status === 'review' ? 'active-rev' : 'ghost-review') + '" onclick="setSelf(\'' + sk + '\',\'' + view + '\',' + qi + ',\'review\')">📌 待复习</button>' +
+      '</div>';
+    if (status === 'ok') html += '<div class="fb ok">✅ 已标记为“已掌握”</div>';
+    else if (status === 'review') html += '<div class="fb warn">📌 已加入本套错题本，标记为“已掌握”后自动移出。</div>';
+  }
+  var nextCls = (revealed && pos < d.length - 1) ? 'btn primary' : 'btn';
+  html += '<div class="nav">' +
+    '<button type="button" class="btn" onclick="go(-1)"' + (pos === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+    '<button type="button" class="' + nextCls + '" onclick="go(1)"' + (pos === d.length - 1 ? ' disabled' : '') + '>下一题 →</button>' +
+    '<button type="button" class="btn warn restart" onclick="askResetSection()">重做本节</button>' +
+    '</div>';
+  html += '</div>';
+  html += completionHtml(sk, view);
+  return html;
+}
+
+/* ===================== 错题本视图（每套独立） ===================== */
+function wrongObjCardHtml(sk, w, order) {
+  var q = BANK[sk][w.type][w.qi], item = w.w;
+  var done = !!item.done;
+  var opts = optsHtml(q, item, function (j) { return "wrongChoose('" + sk + "','" + w.uid + "'," + j + ")"; });
+  var fb = '';
+  if (done) {
+    if (item.correct) fb = '<div class="fb ok">✔ 回答正确，已移出错题本</div>' + explainHtml(q.exp);
+    else fb = '<div class="fb bad">✘ 回答错误，正确答案：<b>' + esc(answerLabel(q, w.type)) + '</b></div>' + explainHtml(q.exp);
+  }
+  var action = '';
+  if (w.type === 'multi' && !done) {
+    action = '<div class="nav"><button type="button" class="btn primary" onclick="wrongSubmit(\'' + sk + '\',\'' + w.uid + '\')"' + (item.picked.length ? '' : ' disabled') + '>提交答案</button></div>';
+  } else if (done && !item.correct) {
+    action = '<div class="nav"><button type="button" class="btn warn" onclick="wrongRetry(\'' + sk + '\',\'' + w.uid + '\')">再答一次</button></div>';
+  }
+  var status = done ? '<span class="status ' + (item.correct ? 'ok' : 'bad') + '">' + (item.correct ? '已答对' : '已答错') + '</span>' : '';
+  return '<div class="card"><div class="qhead"><span class="badge">错题 ' + (order + 1) + '</span>' +
+    '<span class="type">' + TYPE_NAME[w.type] + '</span>' + status + '</div>' +
+    '<div class="qtext">' + esc(q.q) + '</div><div class="opts">' + opts + '</div>' + fb + action + '</div>';
+}
+function wrongSubCardHtml(sk, w, order) {
+  var q = BANK[sk][w.type][w.qi];
+  var html = '<div class="card"><div class="qhead"><span class="badge">待复习 ' + (order + 1) + '</span>' +
+    '<span class="type">' + TYPE_NAME[w.type] + '</span><span class="status rev">待复习</span></div>';
+  if (w.type === 'short') {
+    html += '<div class="qtext">' + esc(q.q) + '</div>';
+  } else {
+    html += '<div class="qtitle">' + esc(q.title) + '</div>' + caseBlocksHtml(q);
+  }
+  html += '<div class="ans-box"><div class="ans-label">📖 参考答案</div>' +
+    (w.type === 'short' ? shortAnswerHtml(q) : compAnswerHtml(q.ansLines)) + '</div>';
+  html += '<div class="nav"><button type="button" class="btn ok" onclick="masterSub(\'' + sk + '\',\'' + w.type + '\',' + w.qi + ')">✅ 已掌握，移出错题本</button></div></div>';
+  return html;
+}
+function wrongViewHtml(sk) {
+  var list = getWrongList(sk);
+  var html = sectionHeadHtml(sk, 'wrong');
+  if (!list.length) {
+    return html + '<div class="card empty"><div class="emoji">🎉</div><h3>错题本是空的</h3><p>目前没有错题或待复习内容，继续保持！</p></div>';
+  }
+  list.forEach(function (w, i) {
+    html += w.kind === 'obj' ? wrongObjCardHtml(sk, w, i) : wrongSubCardHtml(sk, w, i);
+  });
+  return html;
+}
+
+/* ===================== 渲染入口 ===================== */
+function render() {
+  document.body.setAttribute('data-set', state.ui.set);
+  renderTabs();
+  var sk = state.ui.set, view = state.ui.view;
+  var sig = sk + '|' + view + '|' + (view === 'wrong' ? '' : state.sets[sk][view].idx);
+  var animate = sig !== lastSig;
+  lastSig = sig;
+  var main = $('main');
+  if (view === 'wrong') main.innerHTML = wrongViewHtml(sk);
+  else if (OBJECTIVE[view]) main.innerHTML = objectiveViewHtml(sk, view);
+  else main.innerHTML = subjectiveViewHtml(sk, view);
+  if (animate) {
+    var card = main.querySelector('.card');
+    if (card) card.classList.add('anim');
+  }
+}
+
+/* ===================== 导航 ===================== */
+function switchSet(sk) {
+  if (SET_ORDER.indexOf(sk) < 0 || sk === state.ui.set) return;
+  state.ui.set = sk;
+  var last = state.ui.views && state.ui.views[sk];
+  state.ui.view = (last && SECTION_ORDER.indexOf(last) >= 0) ? last : 'single';
+  saveState(); render(); scrollTop();
+}
+function setView(view) {
+  var sk = state.ui.set;
+  if (view !== 'wrong' && SECTION_ORDER.indexOf(view) < 0) return;
+  state.ui.view = view;
+  if (!state.ui.views) state.ui.views = {};
+  if (view !== 'wrong') state.ui.views[sk] = view;
+  saveState(); render(); scrollTop();
+}
+function go(delta) {
+  var sk = state.ui.set, view = state.ui.view;
+  if (view === 'wrong') return;
+  var reg = state.sets[sk][view], len = BANK[sk][view].length;
+  var ni = reg.idx + delta;
+  if (ni < 0 || ni >= len) return;
+  reg.idx = ni;
+  saveState(); render(); scrollTop();
+}
+
+/* ===================== 作答逻辑 ===================== */
+function choose(sk, type, qi, optIdx) {
+  if (sk !== state.ui.set) return;
+  var reg = state.sets[sk][type], q = BANK[sk][type][qi], a = reg.ans[qi];
+  if (type === 'multi') {
+    if (a && a.done) return;
+    if (!a) { a = { picked: [], done: false, correct: false }; reg.ans[qi] = a; }
+    var p = a.picked.indexOf(optIdx);
+    if (p >= 0) a.picked.splice(p, 1); else a.picked.push(optIdx);
+    a.picked.sort(function (x, y) { return x - y; });
+    saveState(); render();
+    return;
+  }
+  if (a && a.done) return;
+  var ok = checkAnswer(q, [optIdx]);
+  reg.ans[qi] = { picked: [optIdx], done: true, correct: ok };
+  if (!ok) addWrong(sk, type, qi);
+  saveState(); render();
+}
+function submitMulti(sk, qi) {
+  if (sk !== state.ui.set) return;
+  var reg = state.sets[sk].multi, a = reg.ans[qi];
+  if (!a || a.done || !a.picked.length) return;
+  var q = BANK[sk].multi[qi];
+  a.done = true;
+  a.correct = checkAnswer(q, a.picked);
+  if (!a.correct) addWrong(sk, 'multi', qi);
+  saveState(); render();
+}
+
+/* ===================== 错题本 / 待复习逻辑 ===================== */
+function wrongChoose(sk, uid, optIdx) {
+  if (sk !== state.ui.set) return;
+  var w = findWrong(sk, uid);
+  if (!w || w.done) return;
+  if (w.type === 'multi') {
+    var p = w.picked.indexOf(optIdx);
+    if (p >= 0) w.picked.splice(p, 1); else w.picked.push(optIdx);
+    w.picked.sort(function (x, y) { return x - y; });
+    saveState(); render();
+    return;
+  }
+  var q = BANK[sk][w.type][w.qi];
+  var ok = checkAnswer(q, [optIdx]);
+  w.picked = [optIdx]; w.done = true; w.correct = ok;
+  saveState(); render();
+  if (ok) scheduleWrongRemove(sk, uid);
+}
+function wrongSubmit(sk, uid) {
+  if (sk !== state.ui.set) return;
+  var w = findWrong(sk, uid);
+  if (!w || w.done || w.type !== 'multi' || !w.picked.length) return;
+  w.done = true;
+  w.correct = checkAnswer(BANK[sk][w.type][w.qi], w.picked);
+  saveState(); render();
+  if (w.correct) scheduleWrongRemove(sk, uid);
+}
+function wrongRetry(sk, uid) {
+  if (sk !== state.ui.set) return;
+  var w = findWrong(sk, uid);
+  if (!w || !w.done || w.correct) return;
+  w.picked = []; w.done = false; w.correct = false;
+  saveState(); render();
+}
+function scheduleWrongRemove(sk, uid) {
+  setTimeout(function () {
+    var st = state.sets[sk];
+    if (!st) return;
+    var ws = st.wrong;
+    for (var i = 0; i < ws.length; i++) {
+      if (ws[i].uid === uid) { ws.splice(i, 1); break; }
+    }
+    saveState();
+    if (state.ui.set === sk && state.ui.view === 'wrong') render();
+  }, 950);
+}
+
+/* ===================== 主观题：看答案 / 自评 ===================== */
+function revealSub(sk, type, qi) {
+  if (sk !== state.ui.set) return;
+  var it = state.sets[sk][type].items[qi];
+  if (!it || it.revealed) return;
+  it.revealed = true;
+  saveState(); render();
+}
+function setSelf(sk, type, qi, status) {
+  if (sk !== state.ui.set) return;
+  var it = state.sets[sk][type].items[qi];
+  if (!it) return;
+  it.revealed = true;
+  it.status = status;
+  saveState(); render();
+}
+function masterSub(sk, type, qi) {
+  var it = state.sets[sk][type].items[qi];
+  if (!it) return;
+  it.revealed = true;
+  it.status = 'ok';
+  saveState(); render();
+}
+
+/* ===================== 重置（只影响当前套 / 当前节；重做后题目顺序重新打乱） ===================== */
+function resetSection(sk, view) {
+  var st = state.sets[sk], d = BANK[sk][view];
+  var oldOrder = st[view] && st[view].order ? st[view].order : null;
+  var newOrder = shuffledOrder(d.length, oldOrder);
+  if (OBJECTIVE[view]) {
+    st[view] = makeObjective(d.length, newOrder);
+    st.wrong = st.wrong.filter(function (w) { return w.type !== view; });
+  } else {
+    st[view] = makeSubjective(d.length, newOrder);
+  }
+  saveState(); render(); scrollTop();
+}
+function resetSet(sk) {
+  /* 传入旧状态：本套五个题型的顺序全部重新打乱，且与上一次不同 */
+  state.sets[sk] = makeSetState(sk, state.sets[sk]);
+  state.ui.view = 'single';
+  if (!state.ui.views) state.ui.views = {};
+  state.ui.views[sk] = 'single';
+  saveState(); render(); scrollTop();
+}
+function showConfirm(icon, title, msg, okText, fn) {
+  modalAction = fn;
+  $('modalIcon').textContent = icon;
+  $('modalTitle').textContent = title;
+  $('modalMsg').textContent = msg;
+  $('modalOk').textContent = okText;
+  $('modalMask').classList.add('show');
+  document.body.classList.add('no-scroll');
+}
+function closeModal() {
+  $('modalMask').classList.remove('show');
+  document.body.classList.remove('no-scroll');
+  modalAction = null;
+}
+function confirmModal() {
+  var fn = modalAction;
+  modalAction = null;
+  $('modalMask').classList.remove('show');
+  document.body.classList.remove('no-scroll');
+  if (fn) fn();
+}
+function askResetSection() {
+  var sk = state.ui.set, view = state.ui.view;
+  if (view === 'wrong') return;
+  var other = SET_ORDER.length > 1 ? '，其他题型和其他套不受影响' : '，其他题型不受影响';
+  showConfirm('🔀', '重做本节？', '将清空「' + BANK[sk].name + ' · ' + TYPE_NAME[view] + '」的作答记录，并把题目顺序重新打乱' + other + '。', '确定重做', function () { resetSection(sk, view); });
+}
+function askResetSet() {
+  var sk = state.ui.set;
+  var other = SET_ORDER.length > 1 ? '，其他套不受影响' : '';
+  showConfirm('🧹', '重置本套？', '将清空「' + BANK[sk].name + '」全部题型的作答、自评和错题本记录，并把各题型题目顺序重新打乱' + other + '，且无法恢复。', '确定重置本套', function () { resetSet(sk); });
+}
+
+/* ===================== 启动 ===================== */
+function init() {
+  state = loadState();
+  if (!state.ui.views) state.ui.views = {};
+  $('modalMask').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalAction) closeModal(); });
+  render();
+}
+/* 脚本位于页面底部，DOM 已就绪，立即启动；兼容某些内置预览不触发 DOMContentLoaded 的情况 */
+(function boot() {
+  var main = document.getElementById('main');
+  if (main) {
+    try { init(); } catch (e) {
+      main.innerHTML = '<div class="card"><div class="qtext">页面初始化出错</div><div class="fb bad">' + esc(String(e)) + '</div></div>';
+    }
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+})();
+
+</script>
+</body>
+</html>
